@@ -371,27 +371,33 @@ export const StoreAdminView: React.FC<StoreAdminViewProps> = ({ onBack }) => {
   return (
     <div className="flex flex-col w-full pb-12 animate-fadeIn max-w-4xl mx-auto">
       {/* Header Estilo Boutique Sandy's Store */}
-      <header className="flex items-center justify-between pb-4 pt-2 border-b border-pink-100/70 mb-6 relative min-h-[56px]">
+      <header className="bg-white rounded-3xl shadow-sm border border-pink-100/80 p-4 sm:p-5 mb-5 flex items-center justify-between gap-2.5 admin-bg-card-override admin-border-override">
         {onBack ? (
           <button
+            type="button"
             onClick={onBack}
             aria-label="Voltar"
-            className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#3f0019] shadow-sm active:scale-95 transition-transform hover:bg-pink-50 border border-pink-100 flex-shrink-0 z-10"
+            title="Voltar"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] h-11 px-2.5 sm:px-3.5 rounded-2xl bg-white border border-pink-100 text-[#3f0019] hover:text-[#b50a53] hover:border-pink-200 hover:bg-pink-50/50 shadow-sm active:scale-[0.97] transition-all font-semibold text-xs sm:text-sm shrink-0"
           >
             <span className="material-symbols-outlined text-[20px]">arrow_back</span>
+            <span className="hidden sm:inline">Voltar</span>
           </button>
         ) : (
-          <div className="w-10 h-10 flex-shrink-0" />
+          <div className="w-11 h-11 flex-shrink-0" />
         )}
 
-        <div className="flex-1 flex items-center justify-center text-center">
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#b50a53] tracking-normal leading-tight" style={{ fontFamily: 'Rochester, cursive' }}>
+        <div className="flex-1 min-w-0 text-center">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#b50a53] tracking-normal leading-tight truncate" style={{ fontFamily: 'Rochester, cursive' }}>
             Sandy's Store
           </h1>
+          <p className="text-[11px] sm:text-xs text-[#8A5868] font-medium truncate">
+            Gestão de produtos e estoque
+          </p>
         </div>
 
         {/* Espaçador para manter o título perfeitamente centralizado */}
-        <div className="w-10 h-10 flex-shrink-0" aria-hidden="true" />
+        <div className="w-11 h-11 flex-shrink-0" aria-hidden="true" />
       </header>
 
       {/* Inputs ocultos para upload de imagem */}

@@ -14,6 +14,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { Card, CardContent } from './ui/card';
 import LoyaltyModal from './LoyaltyModal';
+import { AdminPageHeader, AdminActionButton } from './AdminUiKit';
 
 interface LoyaltyDashboardViewProps {
     onBack: () => void;
@@ -320,63 +321,65 @@ const LoyaltyDashboardView: React.FC<LoyaltyDashboardViewProps> = ({ onBack }) =
     if (loading) {
         return (
             <div className="flex flex-col items-center justify-center min-h-[60vh] animate-fadeIn">
-                <div className="relative">
-                    <div className="w-20 h-20 border-4 border-pink-100 border-t-pink-500 rounded-full animate-spin"></div>
+                <div className="relative w-24 h-24 flex items-center justify-center">
+                    <div className="w-24 h-24 border-4 border-pink-100 border-t-pink-500 rounded-full animate-spin"></div>
                     <div className="absolute inset-0 flex items-center justify-center">
-                        <img src="https://i.imgur.com/QSe4m8g.png" alt="Carregando" className="w-12 h-12 object-contain" />
+                        <img src="https://i.imgur.com/QSe4m8g.png" alt="Carregando" className="w-11 h-11 object-contain" />
                     </div>
                 </div>
-                <p className="mt-4 text-pink-800/60 font-medium animate-pulse">Consultando estrelas do mês...</p>
+                <p className="mt-4 text-pink-800/70 font-medium text-sm animate-pulse">Consultando estrelas do mês...</p>
             </div>
         );
     }
 
     return (
-        <div className="p-4 md:p-8 max-w-7xl mx-auto animate-fadeIn">
-            {/* Header */}
-            <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-6 mb-12">
-                {/* Left Navigation/Actions */}
-                <div className="flex flex-row items-center justify-center md:justify-start gap-2 sm:gap-3 flex-wrap order-2 md:order-1">
-                    <div className="flex items-center gap-1 bg-pink-50 px-3 py-1.5 rounded-2xl border border-pink-100 shadow-sm backdrop-blur-sm">
-                        <button 
-                            onClick={handlePrevMonth}
-                            className="p-1 hover:bg-white rounded-lg transition-colors text-pink-600 outline-none"
+        <div className="px-1 sm:px-6 py-2 max-w-7xl mx-auto animate-fadeIn">
+            <AdminPageHeader
+                title="Fidelidade"
+                subtitle="Acompanhamento de carimbos e recompensas do mês"
+                onBack={onBack}
+                actions={
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+                        <div className="flex items-center justify-between gap-1 bg-pink-50/80 px-2.5 py-1 rounded-2xl border border-pink-100 min-h-[44px]">
+                            <button 
+                                type="button"
+                                onClick={handlePrevMonth}
+                                className="min-w-[36px] min-h-[36px] flex items-center justify-center hover:bg-white rounded-xl transition-colors text-pink-600 outline-none active:scale-95"
+                                aria-label="Mês anterior"
+                            >
+                                <ChevronLeftIcon className="w-4 h-4 stroke-[3px]" />
+                            </button>
+                            <span className="text-pink-800 text-xs font-black uppercase tracking-widest min-w-[120px] text-center">
+                                {currentMonthName} {selectedDate.getFullYear()}
+                            </span>
+                            <button 
+                                type="button"
+                                onClick={handleNextMonth}
+                                className="min-w-[36px] min-h-[36px] flex items-center justify-center hover:bg-white rounded-xl transition-colors text-pink-600 outline-none active:scale-95"
+                                aria-label="Próximo mês"
+                            >
+                                <ChevronRightIcon className="w-4 h-4 stroke-[3px]" />
+                            </button>
+                        </div>
+
+                        <AdminActionButton
+                            variant="primary"
+                            onClick={handleSendAllCards}
+                            disabled={isSendingCards}
+                            className="w-full sm:w-auto"
+                            icon={
+                                isSendingCards ? (
+                                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                                ) : (
+                                    <PaperAirplaneIcon className="w-4 h-4 -rotate-45" />
+                                )
+                            }
                         >
-                            <ChevronLeftIcon className="w-4 h-4 stroke-[3px]" />
-                        </button>
-                        <span className="text-pink-800/80 text-[10px] md:text-xs font-black uppercase tracking-widest min-w-[110px] text-center">
-                            {currentMonthName} {selectedDate.getFullYear()}
-                        </span>
-                        <button 
-                            onClick={handleNextMonth}
-                            className="p-1 hover:bg-white rounded-lg transition-colors text-pink-600 outline-none"
-                        >
-                            <ChevronRightIcon className="w-4 h-4 stroke-[3px]" />
-                        </button>
+                            {isSendingCards ? 'Enviando...' : 'Enviar Cartões'}
+                        </AdminActionButton>
                     </div>
-
-                    <button
-                        onClick={handleSendAllCards}
-                        disabled={isSendingCards}
-                        className="flex items-center gap-2 bg-pink-600 hover:bg-pink-700 disabled:bg-pink-300 text-white px-3 sm:px-4 py-2 rounded-2xl shadow-md hover:shadow-lg active:scale-95 transition-all text-[10px] sm:text-xs font-bold uppercase tracking-wider group whitespace-nowrap"
-                    >
-                        {isSendingCards ? (
-                            <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                        ) : (
-                            <PaperAirplaneIcon className="w-4 h-4 -rotate-45 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                        )}
-                        {isSendingCards ? 'Enviando...' : 'Enviar Cartões'}
-                    </button>
-                </div>
-
-                {/* Center Title */}
-                <div className="text-center order-1 md:order-2">
-                    <h1 className="text-4xl font-bold text-pink-600 capitalize" style={{ fontFamily: 'Lobster Two, cursive' }}>Fidelidade</h1>
-                </div>
-                
-                {/* Right Space */}
-                <div className="hidden md:block order-3"></div>
-            </div>
+                }
+            />
 
             {/* Success Confirmation Modal */}
             {isSuccessModalOpen && (
@@ -545,18 +548,18 @@ const LoyaltyDashboardView: React.FC<LoyaltyDashboardViewProps> = ({ onBack }) =
 
             {/* Section: Em Progresso */}
             <div>
-                <div className="flex items-center gap-3 mb-6">
-                    <div className="w-1 h-8 bg-pink-500 rounded-full"></div>
-                    <h2 className="text-2xl font-bold text-gray-900 whitespace-nowrap">Em Progresso</h2>
+                <div className="flex items-center gap-3 mb-4 sm:mb-6">
+                    <div className="w-1 h-7 sm:h-8 bg-pink-500 rounded-full"></div>
+                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900 whitespace-nowrap">Em Progresso</h2>
                 </div>
 
-                <div className="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
+                <div className="admin-bg-card-override admin-border-override bg-white rounded-[1.75rem] sm:rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-gray-50/50 border-b border-gray-100">
-                                    <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Pet & Tutor</th>
-                                    <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest text-right">Carimbos</th>
+                                    <th className="px-4 sm:px-6 py-3.5 sm:py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Pet & Tutor</th>
+                                    <th className="px-4 sm:px-6 py-3.5 sm:py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest text-right">Carimbos</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-50">
@@ -567,16 +570,16 @@ const LoyaltyDashboardView: React.FC<LoyaltyDashboardViewProps> = ({ onBack }) =
                                         className="hover:bg-pink-50/30 transition-colors animate-fadeIn cursor-pointer"
                                         style={{ animationDelay: `${0.1 + idx * 0.05}s` }}
                                     >
-                                        <td className="px-6 py-5">
-                                            <div className="flex items-center gap-3">
+                                        <td className="px-4 sm:px-6 py-4 sm:py-5">
+                                            <div className="flex items-center gap-3 min-w-0">
                                                 <PetAvatar src={pet.pet_photo_url} name={pet.pet_name} />
-                                                <div>
-                                                    <p className="font-bold text-gray-900">{pet.pet_name}</p>
-                                                    <p className="text-xs text-gray-400 font-medium">{pet.owner_name}</p>
+                                                <div className="min-w-0">
+                                                    <p className="font-bold text-gray-900 truncate">{pet.pet_name}</p>
+                                                    <p className="text-xs text-gray-400 font-medium truncate">{pet.owner_name}</p>
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-5 text-right">
+                                        <td className="px-4 sm:px-6 py-4 sm:py-5 text-right">
                                             <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-50 text-amber-600 font-black border-2 border-amber-100 shadow-inner">
                                                 {pet.count}
                                             </div>
@@ -584,7 +587,7 @@ const LoyaltyDashboardView: React.FC<LoyaltyDashboardViewProps> = ({ onBack }) =
                                     </tr>
                                 )) : (
                                     <tr>
-                                        <td colSpan={2} className="px-6 py-12 text-center text-gray-400 font-medium bg-gray-50/20 italic">
+                                        <td colSpan={2} className="px-4 sm:px-6 py-12 text-center text-gray-400 font-medium bg-gray-50/20 italic">
                                             Nenhum pet com progresso significativo registrado ainda.
                                         </td>
                                     </tr>

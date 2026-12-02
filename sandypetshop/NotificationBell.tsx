@@ -173,12 +173,13 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ onViewFeedba
       {/* Bell Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
+        aria-label="Notificações"
         className={`
-          relative p-2.5 rounded-xl transition-all duration-300 group
-          ${isOpen ? 'bg-pink-50 text-pink-600 shadow-sm' : 'hover:bg-gray-50 text-gray-600 hover:text-pink-600'}
+          relative min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center rounded-2xl border transition-all duration-300 group active:scale-95
+          ${isOpen ? 'bg-pink-50 text-pink-600 border-pink-200 shadow-sm' : 'bg-slate-50/80 border-slate-200/70 hover:bg-pink-50/70 text-gray-600 hover:text-pink-600 hover:border-pink-200/60'}
         `}
       >
-        <Bell className={`w-6 h-6 transition-transform duration-300 ${isOpen ? 'rotate-12 scale-110' : 'group-hover:scale-105'}`} />
+        <Bell className={`w-5 h-5 transition-transform duration-300 ${isOpen ? 'rotate-12 scale-110' : 'group-hover:scale-105'}`} />
         
         {unreadCount > 0 && (
           <span className="absolute top-2 right-2 flex h-2.5 w-2.5">

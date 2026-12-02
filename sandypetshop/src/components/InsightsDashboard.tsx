@@ -5,6 +5,7 @@ import { PaperAirplaneIcon } from '@heroicons/react/24/solid';
 import { AdminAppointment, PetMovelAppointment } from '../../types';
 import AiChatModal from './AiChatModal';
 import { callOpenRouterChatCompletions } from '../services/openrouterService';
+import { AdminPageHeader } from './AdminUiKit';
 
 interface InsightData {
     topAvulsoLojas: { name: string; total: number; count: number }[];
@@ -93,7 +94,7 @@ const HorizontalScrollContainer = ({ children }: { children: React.ReactNode }) 
     );
 };
 
-const InsightsDashboard: React.FC = () => {
+const InsightsDashboard: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
     const [loading, setLoading] = useState(true);
     const [data, setData] = useState<InsightData | null>(null);
     const [aiComment, setAiComment] = useState<string>("Analisando inteligência artificial...");
@@ -626,15 +627,21 @@ const InsightsDashboard: React.FC = () => {
     const formatBRL = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
     return (
-        <div className="p-4 sm:p-8 max-w-7xl mx-auto space-y-8 animate-fadeIn">
-            <header className="mb-10 text-center flex flex-col items-center justify-center gap-4">
-                <div className="flex flex-col items-center">
-                    <h1 className="text-4xl font-bold text-pink-600 tracking-tight flex items-center justify-center gap-3" style={{ fontFamily: '"Lobster Two", cursive' }}>
-                        Insights de <span className="font-rubik font-bold">IA</span> <SparklesIcon className="w-10 h-10 text-pink-500" />
-                    </h1>
-                    <p className="text-gray-600 mt-2 text-lg">Seu negócio mais inteligente. Veja dados valiosos sobre seus clientes.</p>
-                </div>
-            </header>
+        <div className="px-1 sm:px-6 py-2 max-w-7xl mx-auto space-y-6 animate-fadeIn pb-16">
+            <AdminPageHeader
+                title={
+                    <span className="inline-flex items-center justify-center gap-2">
+                        Insights de <span className="font-rubik font-bold">IA</span>
+                    </span>
+                }
+                subtitle="Dados estratégicos e recomendações inteligentes"
+                onBack={onBack}
+                rightSlot={
+                    <div className="w-11 h-11 rounded-2xl bg-pink-50 border border-pink-100 flex items-center justify-center text-pink-500">
+                        <SparklesIcon className="w-5 h-5" />
+                    </div>
+                }
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
@@ -666,7 +673,7 @@ const InsightsDashboard: React.FC = () => {
 
                     <div className="bg-white/60 hover:bg-white p-4 rounded-2xl flex gap-3 border border-pink-100/50 transition-colors duration-300 shadow-sm">
                         <SparklesIcon className="w-6 h-6 text-pink-500 flex-shrink-0 mt-0.5 animate-pulse" />
-                        <p className="text-sm font-medium text-pink-900 italic leading-relaxed text-justify">"{aiComment}"</p>
+                        <p className="text-sm font-medium text-pink-900 italic leading-relaxed text-left">"{aiComment}"</p>
                     </div>
                 </div>
 
@@ -675,7 +682,7 @@ const InsightsDashboard: React.FC = () => {
 
                     {/* FRONT FACE */}
                     <div
-                        className="absolute inset-0 bg-gradient-to-br from-pink-50 to-pink-100 rounded-[2rem] p-6 shadow-xl shadow-pink-100/40 border border-pink-200/50 flex flex-col text-pink-950 overflow-hidden bg-white transition-all duration-700"
+                        className="absolute inset-0 bg-gradient-to-br from-pink-50 to-pink-100 rounded-[2rem] p-5 sm:p-6 shadow-xl shadow-pink-100/40 border border-pink-200/50 flex flex-col text-pink-950 overflow-hidden bg-white transition-all duration-700"
                         style={{
                             transform: isResgateFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
                             backfaceVisibility: 'hidden',
@@ -693,10 +700,10 @@ const InsightsDashboard: React.FC = () => {
                             {/* Botão WhatsApp para virar o card */}
                             <button
                                 onClick={() => setIsResgateFlipped(true)}
-                                className="p-1.5 bg-pink-500 text-white rounded-full shadow-lg hover:scale-110 hover:bg-pink-600 transition-all duration-300 ring-2 ring-pink-100/50"
+                                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center bg-pink-500 text-white rounded-2xl shadow-lg active:scale-95 hover:bg-pink-600 transition-all duration-300 ring-2 ring-pink-100/50"
                                 title="Criar campanha no WhatsApp"
                             >
-                                <WhatsAppIcon className="w-4 h-4" />
+                                <WhatsAppIcon className="w-5 h-5" />
                             </button>
                         </div>
 
@@ -707,7 +714,7 @@ const InsightsDashboard: React.FC = () => {
                                 <button
                                     key={months}
                                     onClick={() => setMissingPetsMonthsFilter(months)}
-                                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-300 whitespace-nowrap ${missingPetsMonthsFilter === months ? 'bg-pink-500 text-white shadow-md scale-105 ring-2 ring-pink-200' : 'bg-white/60 text-pink-700 border border-pink-200 hover:bg-white'}`}
+                                    className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-300 whitespace-nowrap ${missingPetsMonthsFilter === months ? 'bg-pink-500 text-white shadow-md scale-105 ring-2 ring-pink-200' : 'bg-white/60 text-pink-700 border border-pink-200 hover:bg-white'}`}
                                 >
                                     {months} {months === 1 ? 'mês' : 'meses'}
                                 </button>
@@ -729,7 +736,7 @@ const InsightsDashboard: React.FC = () => {
 
                         <div className="bg-white/60 hover:bg-white transition-colors duration-300 rounded-2xl p-4 border border-pink-100/50 flex gap-3 mt-auto relative z-10 shadow-sm">
                             <StarIcon className="w-6 h-6 text-yellow-500 flex-shrink-0 mt-0.5" />
-                            <p className="text-sm font-medium text-pink-900 italic leading-relaxed text-justify line-clamp-2">"{aiTips}"</p>
+                            <p className="text-sm font-medium text-pink-900 italic leading-relaxed text-left line-clamp-2">"{aiTips}"</p>
                         </div>
                     </div>
 
@@ -925,15 +932,15 @@ const InsightsDashboard: React.FC = () => {
             </div>
 
             {data.aiAdvancedContent && (
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 mt-6">
                     {/* Posts Sociais */}
-                    <div className="bg-gradient-to-br from-pink-50/90 to-pink-100/90 rounded-[2rem] p-6 shadow-xl shadow-pink-100/40 border border-pink-200/50 flex flex-col group text-pink-950 overflow-hidden">
+                    <div className="bg-gradient-to-br from-pink-50/90 to-pink-100/90 rounded-[2rem] p-5 sm:p-6 shadow-xl shadow-pink-100/40 border border-pink-200/50 flex flex-col group text-pink-950 overflow-hidden">
                         <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-pink-800">
                             <SparklesIcon className="w-6 h-6 text-pink-500 flex-shrink-0" /> Ideias p/ Instagram (IA)
                         </h3>
                         <div className="space-y-3 flex-1 overflow-y-auto custom-scrollbar-white pr-1" style={{ maxHeight: '230px' }}>
                             {data.aiAdvancedContent.social_media_posts.map((post, i) => (
-                                <div key={i} className="bg-white/60 p-3 rounded-2xl border border-pink-100/50 hover:bg-white transition-colors text-xs font-medium leading-relaxed italic text-pink-900 text-justify cursor-default shadow-sm relative overflow-hidden break-words">
+                                <div key={i} className="bg-white/60 p-3 rounded-2xl border border-pink-100/50 hover:bg-white transition-colors text-xs font-medium leading-relaxed italic text-pink-900 text-left cursor-default shadow-sm relative overflow-hidden break-words">
                                     <span className="absolute top-1 right-2 text-pink-300 font-black opacity-20 text-2xl">#{i + 1}</span>
                                     <span className="relative z-10">"{post}"</span>
                                 </div>
@@ -942,23 +949,23 @@ const InsightsDashboard: React.FC = () => {
                     </div>
 
                     {/* Dias Ociosos */}
-                    <div className="bg-gradient-to-br from-pink-50/90 to-pink-100/90 rounded-[2rem] p-6 shadow-xl shadow-pink-100/40 border border-pink-200/50 flex flex-col group text-pink-950 relative overflow-hidden">
+                    <div className="bg-gradient-to-br from-pink-50/90 to-pink-100/90 rounded-[2rem] p-5 sm:p-6 shadow-xl shadow-pink-100/40 border border-pink-200/50 flex flex-col group text-pink-950 relative overflow-hidden">
                         <div className="absolute -top-10 -right-10 w-32 h-32 bg-pink-200/30 rounded-full blur-2xl group-hover:scale-150 transition-all duration-700 pointer-events-none"></div>
                         <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-pink-800 relative z-10">
                             <ChartBarIcon className="w-6 h-6 text-pink-500 flex-shrink-0" /> Alerta de Ociosidade
                         </h3>
-                        <div className="flex-1 bg-white/60 p-4 rounded-2xl border border-pink-100/50 hover:bg-white transition-colors text-xs font-medium leading-relaxed text-pink-900 text-justify relative z-10 shadow-sm overflow-y-auto custom-scrollbar-white break-words" style={{ maxHeight: '230px' }}>
+                        <div className="flex-1 bg-white/60 p-4 rounded-2xl border border-pink-100/50 hover:bg-white transition-colors text-xs font-medium leading-relaxed text-pink-900 text-left relative z-10 shadow-sm overflow-y-auto custom-scrollbar-white break-words" style={{ maxHeight: '230px' }}>
                             <p className="italic">"{data.aiAdvancedContent.idle_day_alert}"</p>
                         </div>
                     </div>
 
                     {/* Recomendacao de Upsell */}
-                    <div className="bg-gradient-to-br from-pink-50/90 to-pink-100/90 rounded-[2rem] p-6 shadow-xl shadow-pink-100/40 border border-pink-200/50 flex flex-col group text-pink-950 relative overflow-hidden">
+                    <div className="bg-gradient-to-br from-pink-50/90 to-pink-100/90 rounded-[2rem] p-5 sm:p-6 shadow-xl shadow-pink-100/40 border border-pink-200/50 flex flex-col group text-pink-950 relative overflow-hidden">
                         <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-pink-200/30 rounded-full blur-3xl pointer-events-none group-hover:scale-150 transition-all duration-700"></div>
                         <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-pink-800 relative z-10">
                             <ArrowTrendingUpIcon className="w-6 h-6 text-pink-500 flex-shrink-0" /> Upsell Inteligente
                         </h3>
-                        <div className="flex-1 bg-white/60 p-4 rounded-2xl border border-pink-100/50 hover:bg-white transition-colors text-xs font-medium leading-relaxed text-pink-900 text-justify relative z-10 shadow-sm overflow-y-auto custom-scrollbar-white break-words" style={{ maxHeight: '230px' }}>
+                        <div className="flex-1 bg-white/60 p-4 rounded-2xl border border-pink-100/50 hover:bg-white transition-colors text-xs font-medium leading-relaxed text-pink-900 text-left relative z-10 shadow-sm overflow-y-auto custom-scrollbar-white break-words" style={{ maxHeight: '230px' }}>
                             <p className="italic">"{data.aiAdvancedContent.upsell_recommendation}"</p>
                         </div>
                     </div>

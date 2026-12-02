@@ -99,6 +99,7 @@ import { StoreAdminView } from './src/components/StoreAdminView';
 import { PWAInstallBanner } from './src/components/PWAInstallBanner';
 import { ClientLoginView } from './src/components/ClientLoginView';
 import { ClientAreaView } from './src/components/ClientAreaView';
+import { AdminBackButton, AdminActionButton, AdminPageHeader } from './src/components/AdminUiKit';
 
 // HELPERS DE IDENTIFICAÇÃO DE SERVIÇO (UNIFICADOS)
 export function matchesCondo(apptCondo?: string, targetCondo?: string): boolean {
@@ -758,7 +759,7 @@ const AiChatView: React.FC<{ key?: number }> = () => {
     );
 };
 
-const AlbumManagementView: React.FC = () => {
+const AlbumManagementView: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
     const [photos, setPhotos] = useState<{ id: string; url: string; storage_path: string }[]>([]);
     const [loading, setLoading] = useState(true);
     const [uploading, setUploading] = useState(false);
@@ -978,29 +979,34 @@ const AlbumManagementView: React.FC = () => {
     };
 
     return (
-        <div className="animate-fadeIn p-6 flex flex-col items-center text-center">
-            <div className="w-full max-w-4xl mb-10">
-                <h2 className="text-4xl font-bold text-pink-600 mb-2" style={{ fontFamily: '"Lobster Two", cursive' }}>Álbum de Fotos</h2>
-                <p className="text-pink-800/60 font-medium tracking-tight whitespace-nowrap text-[10px] xs:text-xs sm:text-sm">Gerencie as fotos que os clientes verão em mosaico</p>
-            </div>
+        <div className="animate-fadeIn px-1 sm:px-4 py-2 flex flex-col items-center text-center max-w-5xl mx-auto">
+            <AdminPageHeader
+                className="w-full text-left"
+                title="Álbum de Fotos"
+                subtitle="Gerencie as fotos exibidas no mosaico dos clientes"
+                onBack={onBack}
+            />
             
-            <div className="w-full max-w-lg mb-8 bg-pink-50/50 p-1.5 rounded-2xl border border-pink-100 flex gap-2 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="w-full max-w-lg mb-5 bg-pink-50/70 p-1.5 rounded-2xl border border-pink-100 grid grid-cols-3 gap-1.5">
                 <button
+                    type="button"
                     onClick={() => setActiveTab('gallery')}
-                    className={`flex-1 min-w-[33%] sm:min-w-0 snap-start py-2.5 px-1 sm:px-4 rounded-xl font-bold whitespace-nowrap text-[11px] sm:text-sm transition-all ${activeTab === 'gallery' ? 'bg-white text-pink-600 shadow-md' : 'text-pink-800/50 hover:text-pink-600'}`}
+                    className={`min-h-[44px] py-2 px-2 rounded-xl font-bold whitespace-nowrap text-xs sm:text-sm transition-all ${activeTab === 'gallery' ? 'bg-white text-pink-600 shadow-sm' : 'text-pink-800/60 hover:text-pink-600'}`}
                 >
                     Galeria<span className="hidden sm:inline"> de Fotos</span>
                 </button>
                 <button
+                    type="button"
                     onClick={() => setActiveTab('fame')}
-                    className={`flex-1 min-w-[33%] sm:min-w-0 snap-start py-2.5 px-1 sm:px-4 rounded-xl font-bold whitespace-nowrap text-[11px] sm:text-sm transition-all flex items-center justify-center gap-1 sm:gap-1.5 ${activeTab === 'fame' ? 'bg-white text-pink-600 shadow-md' : 'text-pink-800/50 hover:text-pink-600'}`}
+                    className={`min-h-[44px] py-2 px-2 rounded-xl font-bold whitespace-nowrap text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 ${activeTab === 'fame' ? 'bg-white text-pink-600 shadow-sm' : 'text-pink-800/60 hover:text-pink-600'}`}
                 >
-                    <SparklesIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+                    <SparklesIcon className="w-4 h-4 flex-shrink-0" />
                     Mural<span className="hidden sm:inline"> da Fama</span>
                 </button>
                 <button
+                    type="button"
                     onClick={() => setActiveTab('adocao')}
-                    className={`flex-1 min-w-[33%] sm:min-w-0 snap-start py-2.5 px-1 sm:px-4 rounded-xl font-bold whitespace-nowrap text-[11px] sm:text-sm transition-all flex items-center justify-center gap-1 sm:gap-1.5 ${activeTab === 'adocao' ? 'bg-white text-pink-600 shadow-md' : 'text-pink-800/50 hover:text-pink-600'}`}
+                    className={`min-h-[44px] py-2 px-2 rounded-xl font-bold whitespace-nowrap text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 ${activeTab === 'adocao' ? 'bg-white text-pink-600 shadow-sm' : 'text-pink-800/60 hover:text-pink-600'}`}
                 >
                     <span className="text-sm sm:text-base leading-none">🐾</span>
                     Adoção
@@ -1009,21 +1015,23 @@ const AlbumManagementView: React.FC = () => {
 
             {activeTab === 'gallery' ? (
                 <div key="album-gallery-view" className="w-full flex flex-col items-center">
-                    <div className="mb-8 flex flex-nowrap items-center justify-center gap-3 w-full max-w-lg mx-auto px-2">
-                        <label className={`flex-1 flex items-center justify-center gap-2 px-3 sm:px-8 py-4 bg-pink-600 text-white rounded-2xl font-bold cursor-pointer hover:bg-pink-700 transition-all shadow-lg shadow-pink-200 active:scale-95 ${uploading ? 'opacity-70 cursor-wait' : ''}`}>
+                    <div className="mb-6 flex items-center justify-center gap-2.5 w-full max-w-lg mx-auto">
+                        <label className={`flex-1 min-h-[44px] h-11 flex items-center justify-center gap-2 px-4 sm:px-6 bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-2xl font-bold cursor-pointer hover:from-pink-700 hover:to-rose-700 transition-all shadow-md shadow-pink-500/20 active:scale-[0.97] ${uploading ? 'opacity-70 cursor-wait' : ''}`}>
                             <PlusOutlineIcon className="w-5 h-5 flex-shrink-0" />
-                            <span className="truncate text-sm sm:text-base">{uploading ? 'Enviando...' : 'Adicionar Fotos'}</span>
+                            <span className="truncate text-xs sm:text-sm">{uploading ? 'Enviando...' : 'Adicionar Fotos'}</span>
                             <input type="file" multiple accept="image/*" className="hidden" onChange={handleUpload} disabled={uploading} />
                         </label>
                         
                         <button
+                            type="button"
                             onClick={() => setGalleryViewMode(prev => prev === 'grid' ? 'solo' : 'grid')}
-                            className="p-4 bg-white text-pink-600 rounded-2xl shadow-lg border border-pink-100 hover:bg-pink-50 transition-all active:scale-95 group flex-shrink-0"
+                            className="min-h-[44px] min-w-[44px] h-11 w-11 bg-white text-pink-600 rounded-2xl shadow-sm border border-pink-100 hover:bg-pink-50 transition-all active:scale-[0.97] group flex items-center justify-center flex-shrink-0"
                             title={galleryViewMode === 'grid' ? 'Modo Foto Solo' : 'Modo Grade'}
+                            aria-label={galleryViewMode === 'grid' ? 'Modo Foto Solo' : 'Modo Grade'}
                         >
-                            <div className="relative w-6 h-6">
-                                <Squares2X2Icon className={`w-6 h-6 absolute inset-0 transition-all duration-500 ${galleryViewMode === 'solo' ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-50'}`} />
-                                <PhotoIcon className={`w-6 h-6 absolute inset-0 transition-all duration-500 ${galleryViewMode === 'grid' ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 rotate-90 scale-50'}`} />
+                            <div className="relative w-5 h-5">
+                                <Squares2X2Icon className={`w-5 h-5 absolute inset-0 transition-all duration-300 ${galleryViewMode === 'solo' ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-50'}`} />
+                                <PhotoIcon className={`w-5 h-5 absolute inset-0 transition-all duration-300 ${galleryViewMode === 'grid' ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 rotate-90 scale-50'}`} />
                             </div>
                         </button>
                     </div>
@@ -3087,7 +3095,7 @@ const AddMonthlyClientView: React.FC<{ onBack: () => void; onSuccess: () => void
             >
                 {/* Header Elegante */}
                 <div 
-                    className="relative p-6 sm:p-10 bg-gradient-to-r from-pink-50 to-rose-50 border-b border-pink-100 rounded-t-[2rem] overflow-hidden shrink-0 cursor-grab active:cursor-grabbing select-none"
+                    className="relative p-5 pt-7 sm:p-10 bg-gradient-to-r from-pink-50 to-rose-50 border-b border-pink-100 rounded-t-[2rem] overflow-hidden shrink-0 cursor-grab active:cursor-grabbing select-none"
                     onTouchStart={handleDragStart}
                     onTouchMove={handleDragMove}
                     onTouchEnd={handleDragEnd}
@@ -3100,15 +3108,17 @@ const AddMonthlyClientView: React.FC<{ onBack: () => void; onSuccess: () => void
                     <div className="absolute top-0 right-0 w-64 h-64 bg-pink-200/40 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
                     <button 
                         onClick={(e) => { e.stopPropagation(); handleClose(); }}
-                        className="absolute top-4 right-4 z-20 w-10 h-10 flex items-center justify-center rounded-full bg-white/50 hover:bg-white text-pink-900 shadow-sm border border-pink-100/50 backdrop-blur-sm transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-pink-500"
+                        type="button"
+                        aria-label="Fechar Novo Mensalista"
+                        className="admin-bg-card-override admin-border-override admin-text-primary-override absolute top-4 right-4 z-20 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-2xl bg-white/85 hover:bg-white text-pink-900 shadow-sm border border-pink-200/70 backdrop-blur-sm transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-pink-500"
                         title="Fechar"
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>
-                    <div className="relative z-10 flex items-center justify-between">
-                        <div>
-                            <h2 className="text-3xl sm:text-4xl font-extrabold text-pink-950 tracking-tight mb-2">Novo Mensalista</h2>
-                            <p className="text-pink-800/80 font-medium text-sm sm:text-base">Cadastre um novo pacote de banho e tosa recorrente</p>
+                    <div className="relative z-10 flex items-center justify-between pr-12">
+                        <div className="min-w-0">
+                            <h2 className="text-2xl sm:text-4xl font-extrabold text-pink-950 tracking-tight mb-1.5 sm:mb-2">Novo Mensalista</h2>
+                            <p className="text-pink-800/80 font-medium text-xs sm:text-base">Cadastre um novo pacote de banho e tosa recorrente</p>
                         </div>
                         <div className="hidden sm:flex h-20 w-20 bg-white rounded-3xl shadow-sm items-center justify-center text-4xl transform rotate-3">
                             🐶
@@ -3117,7 +3127,7 @@ const AddMonthlyClientView: React.FC<{ onBack: () => void; onSuccess: () => void
                 </div>
 
                 {/* Formulário Único */}
-                <form onSubmit={handleSubmit} className="p-6 sm:p-10 space-y-12">
+                <form onSubmit={handleSubmit} className="p-4 sm:p-10 space-y-8 sm:space-y-12">
                     
                     {/* Seção 1: Informações do Pet e Tutor */}
                     <section className="space-y-6">
@@ -6442,7 +6452,7 @@ const CloseDayView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         >
             {/* Header Elegante (Cópia Dashboard) */}
             <div
-                className="relative p-6 sm:p-10 bg-gradient-to-r from-pink-50 to-rose-50 border-b border-pink-100 rounded-t-[2rem] overflow-hidden shrink-0 cursor-grab active:cursor-grabbing select-none"
+                className="relative p-5 pt-7 sm:p-10 bg-gradient-to-r from-pink-50 to-rose-50 border-b border-pink-100 rounded-t-[2rem] overflow-hidden shrink-0 cursor-grab active:cursor-grabbing select-none"
                 onTouchStart={handleDragStart}
                 onTouchMove={handleDragMove}
                 onTouchEnd={handleDragEnd}
@@ -6459,25 +6469,26 @@ const CloseDayView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     onMouseDown={(e) => e.stopPropagation()}
                     onTouchStart={(e) => e.stopPropagation()}
                     type="button"
-                    className="absolute top-4 right-4 z-50 w-10 h-10 flex items-center justify-center rounded-full bg-white/50 hover:bg-white text-pink-900 shadow-sm border border-pink-100/50 backdrop-blur-sm transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-pink-500 cursor-pointer"
+                    aria-label="Fechar Agenda"
+                    className="admin-bg-card-override admin-border-override admin-text-primary-override absolute top-4 right-4 z-50 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-2xl bg-white/85 hover:bg-white text-pink-900 shadow-sm border border-pink-200/70 backdrop-blur-sm transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-pink-500 cursor-pointer"
                     title="Fechar"
                 >
                     <XMarkIcon className="w-6 h-6" strokeWidth={2.5} />
                 </button>
 
-                <div className="relative z-10 flex items-center justify-between">
-                    <div>
-                        <h2 className="text-3xl sm:text-4xl font-extrabold text-pink-950 tracking-tight mb-2 flex items-center gap-3">
-                            <LockClosedOutlineIcon className="w-8 h-8 sm:w-10 sm:h-10 text-pink-600" />
+                <div className="relative z-10 flex items-center justify-between pr-12">
+                    <div className="min-w-0">
+                        <h2 className="text-2xl sm:text-4xl font-extrabold text-pink-950 tracking-tight mb-1.5 sm:mb-2 flex items-center gap-2.5 sm:gap-3">
+                            <LockClosedOutlineIcon className="w-7 h-7 sm:w-10 sm:h-10 text-pink-600 shrink-0" />
                             Fechar Agenda
                         </h2>
-                        <p className="text-pink-500 text-sm sm:text-base font-medium">Bloqueie datas específicas para evitar novos agendamentos</p>
+                        <p className="text-pink-500 text-xs sm:text-base font-medium">Bloqueie datas específicas para evitar novos agendamentos</p>
                     </div>
                 </div>
             </div>
 
             {/* Body */}
-            <div className="p-6 sm:p-10 space-y-8 flex-1 overflow-y-auto max-h-[70vh]">
+            <div className="p-4 sm:p-10 space-y-6 sm:space-y-8 flex-1 overflow-y-auto max-h-[70vh]">
                 <div className="max-w-2xl mx-auto space-y-8">
                     {/* Seletor de mês */}
                     <div className="bg-white rounded-2xl p-2">
@@ -6608,6 +6619,7 @@ const CloseDayView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
 interface AppointmentsViewProps {
     refreshKey?: number;
+    onBack?: () => void;
     onAddObservation: (appointment: AdminAppointment) => void;
     appointments: AdminAppointment[];
     setAppointments: React.Dispatch<React.SetStateAction<AdminAppointment[]>>;
@@ -6636,6 +6648,7 @@ interface AppointmentsViewProps {
 
 const AppointmentsView: React.FC<AppointmentsViewProps> = ({ 
     refreshKey, 
+    onBack,
     onAddObservation, 
     appointments, 
     setAppointments, 
@@ -6778,69 +6791,76 @@ const AppointmentsView: React.FC<AppointmentsViewProps> = ({
 
     return (
         <>
-            <div className="bg-white rounded-2xl shadow-md p-6 mb-6">
-                <div className="space-y-3">
-                    <div className="space-y-1 w-full overflow-hidden flex flex-col items-center">
-                        <h2 className="text-4xl font-bold text-pink-600 text-center" style={{ fontFamily: 'Lobster Two, cursive' }}>Pet Móvel</h2>
-                        <div className="w-full overflow-x-auto custom-scrollbar-hide">
-                            <p className="text-[11px] sm:text-sm text-gray-600 text-center whitespace-nowrap px-1 min-w-max mx-auto">Agendamentos Pet Móvel</p>
-                        </div>
-                    </div>
-                    <div className="flex gap-2 flex-wrap justify-center">
-                        <button onClick={handleOpenAddModal} title="Adicionar Agendamento" className="flex-1 sm:flex-shrink-0 inline-flex items-center justify-center bg-pink-600 text-white font-semibold h-11 px-5 text-base rounded-lg hover:bg-pink-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none">
-                            <SafeImage alt="Adicionar Agendamento" className="h-6 w-6" src="https://i.imgur.com/ZimMFxY.png" loading="eager" />
-                        </button>
-                        <button onClick={onOpenCloseDay} title="Bloquear Dias" className="flex-1 sm:flex-shrink-0 inline-flex items-center justify-center bg-pink-600 text-white font-semibold h-11 px-5 text-base rounded-lg hover:bg-pink-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none">
-                            <SafeImage
-                                alt="Bloquear Dias"
-                                className="h-6 w-6"
-                                src="https://i.imgur.com/BaVdolX.png"
-                                loading="eager"
-                            />
-                        </button>
-                        <button onClick={handleToggleAdminView} title={adminView === 'daily' ? 'Ver Todos' : 'Ver Calendário'} className="flex-1 sm:flex-shrink-0 inline-flex items-center justify-center bg-pink-600 text-white font-semibold h-11 px-5 text-base rounded-lg hover:bg-pink-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none">
-                            {adminView === 'daily' ? (
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+            <AdminPageHeader
+                title="Pet Móvel"
+                subtitle="Agendamentos Pet Móvel"
+                onBack={onBack}
+                actions={
+                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 justify-center">
+                        <AdminActionButton
+                            variant="primary"
+                            onClick={handleOpenAddModal}
+                            title="Adicionar Agendamento"
+                            icon={<SafeImage alt="Adicionar Agendamento" className="h-5 w-5" src="https://i.imgur.com/ZimMFxY.png" loading="eager" />}
+                        >
+                            Novo
+                        </AdminActionButton>
+                        <AdminActionButton
+                            variant="secondary"
+                            onClick={onOpenCloseDay}
+                            title="Bloquear Dias"
+                            icon={<SafeImage alt="Bloquear Dias" className="h-5 w-5 brightness-0 opacity-75" src="https://i.imgur.com/BaVdolX.png" loading="eager" />}
+                        >
+                            Bloquear
+                        </AdminActionButton>
+                        <AdminActionButton
+                            variant="secondary"
+                            onClick={handleToggleAdminView}
+                            title={adminView === 'daily' ? 'Ver Todos' : 'Ver Calendário'}
+                            icon={adminView === 'daily' ? (
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
                                   <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
                                 </svg>
                             ) : (
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
                                   <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
                                 </svg>
                             )}
-                        </button>
-                        <button 
-                            onClick={onExportCsv} 
-                            disabled={isExporting}
-                            title="Exportar CSV" 
-                            className="flex-1 sm:flex-shrink-0 inline-flex items-center justify-center bg-pink-600 text-white font-semibold h-11 px-5 text-base rounded-lg hover:bg-pink-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none"
                         >
-                            {isExporting ? (
-                                <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                            {adminView === 'daily' ? 'Ver Todos' : 'Calendário'}
+                        </AdminActionButton>
+                        <AdminActionButton
+                            variant="secondary"
+                            onClick={onExportCsv}
+                            disabled={isExporting}
+                            title="Exportar CSV"
+                            icon={isExporting ? (
+                                <div className="w-5 h-5 border-2 border-pink-600 border-t-transparent rounded-full animate-spin" />
                             ) : (
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
                                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
                                 </svg>
                             )}
-                        </button>
+                        >
+                            Exportar
+                        </AdminActionButton>
                     </div>
-                </div>
-
-                <div className="mt-4">
+                }
+                search={
                     <div className="relative">
-                        <input type="text" placeholder="Buscar..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full pl-10 pr-4 py-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent" />
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><SearchIcon /></div>
+                        <input type="text" placeholder="Buscar pet, tutor ou serviço..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full h-11 pl-10 pr-4 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500/40 focus:border-pink-400 transition-all" />
+                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none"><SearchIcon /></div>
                     </div>
-                </div>
-                {searchTerm.trim() && (
-                    <div className="mt-4 bg-white rounded-xl shadow-sm border border-gray-200 p-3 max-h-[50vh] overflow-y-auto">
+                }
+                bottomSlot={searchTerm.trim() ? (
+                    <div className="bg-slate-50/70 rounded-2xl border border-slate-200/80 p-3 max-h-[50vh] overflow-y-auto">
                         {filteredAppointments.length > 0 ? (
                             <div className="space-y-3">
                                 {filteredAppointments.map(renderCard)}
                             </div>
                         ) : (
                             <div className="text-center py-4">
-                                <p className="text-gray-500">Nenhum resultado encontrado</p>
+                                <p className="text-gray-500 text-sm">Nenhum resultado encontrado</p>
                                 {dailyAppointments.length > 0 && (
                                     <p className="text-xs text-orange-500 mt-1 italic font-medium">
                                         ⚠️ O slot ocupado pode estar oculto pelo filtro de busca.
@@ -6849,8 +6869,8 @@ const AppointmentsView: React.FC<AppointmentsViewProps> = ({
                             </div>
                         )}
                     </div>
-                )}
-            </div>
+                ) : undefined}
+            />
             {!searchTerm.trim() && (loading ? <div className="flex justify-center py-16"><LoadingSpinner /></div> : (
                 <>
                     {adminView === 'daily' ? (
@@ -6858,16 +6878,16 @@ const AppointmentsView: React.FC<AppointmentsViewProps> = ({
                             <section className="mb-8 p-4 bg-white rounded-2xl shadow-sm animate-fadeIn"><Calendar selectedDate={selectedAdminDate} onDateChange={setSelectedAdminDate} /></section>
                             <section className="animate-fadeInUp">
                                 <div className="flex items-center justify-center mb-4">
-                                    <h2 className="text-2xl font-bold text-gray-700 pb-2 border-b-2 border-pink-200 whitespace-nowrap truncate text-center">Agendamentos - {selectedAdminDate.toLocaleDateString('pt-BR')}</h2>
+                                    <h2 className="text-lg sm:text-2xl font-bold text-gray-700 pb-2 border-b-2 border-pink-200 whitespace-nowrap truncate text-center">Agendamentos - {selectedAdminDate.toLocaleDateString('pt-BR')}</h2>
                                 </div>
                                 {dailyAppointments.length > 0 ? (
                                     <div className="space-y-6">
-                                        <div className="flex gap-4 mb-6 w-full">
+                                        <div className="grid grid-cols-2 gap-2.5 sm:gap-4 mb-6 w-full">
                                             <button
                                                 onClick={() => setSelectedTab('scheduled')}
-                                                className={`flex-1 justify-center px-4 py-2 rounded-lg font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 flex items-center gap-2 ${selectedTab === 'scheduled'
+                                                className={`justify-center min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-2xl text-sm font-bold transition-all duration-200 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 flex items-center gap-2 ${selectedTab === 'scheduled'
                                                     ? 'bg-pink-600 text-white shadow-md'
-                                                    : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
+                                                    : 'admin-bg-card-override admin-border-override admin-text-secondary-override bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
                                                     }`}
                                             >
                                                 Agendados
@@ -6877,9 +6897,9 @@ const AppointmentsView: React.FC<AppointmentsViewProps> = ({
                                             </button>
                                             <button
                                                 onClick={() => setSelectedTab('completed')}
-                                                className={`flex-1 justify-center px-4 py-2 rounded-lg font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 flex items-center gap-2 ${selectedTab === 'completed'
+                                                className={`justify-center min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-2xl text-sm font-bold transition-all duration-200 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 flex items-center gap-2 ${selectedTab === 'completed'
                                                     ? 'bg-green-600 text-white shadow-md'
-                                                    : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
+                                                    : 'admin-bg-card-override admin-border-override admin-text-secondary-override bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
                                                     }`}
                                             >
                                                 Concluídos
@@ -7128,6 +7148,7 @@ const PetMovelAppointmentDetailsModal: React.FC<{
 
 interface PetMovelViewProps {
     refreshKey: number;
+    onBack?: () => void;
     onAddObservation: (appointment: AdminAppointment) => void;
     appointments: AdminAppointment[];
     setAppointments: React.Dispatch<React.SetStateAction<AdminAppointment[]>>;
@@ -7156,6 +7177,7 @@ interface PetMovelViewProps {
 
 const PetMovelView: React.FC<PetMovelViewProps> = ({ 
     refreshKey, 
+    onBack,
     onAddObservation, 
     appointments, 
     setAppointments, 
@@ -7285,56 +7307,68 @@ const PetMovelView: React.FC<PetMovelViewProps> = ({
 
     return (
         <>
-            <div className="bg-white rounded-2xl shadow-md p-6 mb-6">
-                <div className="space-y-3">
-                    <div className="space-y-1 w-full overflow-hidden flex flex-col items-center">
-                        <h2 className="text-4xl font-bold text-pink-600 text-center" style={{ fontFamily: 'Lobster Two, cursive' }}>Banho & Tosa</h2>
-                        <div className="w-full overflow-x-auto custom-scrollbar-hide">
-                            <p className="text-[11px] sm:text-sm text-gray-600 text-center whitespace-nowrap px-1 min-w-max mx-auto">Agendamentos Banho & Tosa Fixo</p>
-                        </div>
-                    </div>
-                    <div className="flex gap-2 flex-wrap justify-center">
-                        <button onClick={handleOpenAddModal} title="Adicionar Agendamento" className="flex-1 sm:flex-shrink-0 inline-flex items-center justify-center bg-pink-600 text-white font-semibold h-11 px-5 text-base rounded-lg hover:bg-pink-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none">
-                            <SafeImage alt="Adicionar Agendamento" className="h-6 w-6" src="https://i.imgur.com/ZimMFxY.png" loading="eager" />
-                        </button>
-                        <button onClick={onOpenCloseDay} title="Bloquear Dias" className="flex-1 sm:flex-shrink-0 inline-flex items-center justify-center bg-pink-600 text-white font-semibold h-11 px-5 text-base rounded-lg hover:bg-pink-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none">
-                            <SafeImage alt="Bloquear Dias" className="h-6 w-6" src="https://i.imgur.com/BaVdolX.png" loading="eager" />
-                        </button>
-                        <button onClick={handleToggleAdminView} title={adminView === 'daily' ? 'Ver Todos' : 'Ver Calendário'} className="flex-1 sm:flex-shrink-0 inline-flex items-center justify-center bg-pink-600 text-white font-semibold h-11 px-5 text-base rounded-lg hover:bg-pink-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none">
-                            {adminView === 'daily' ? (
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+            <AdminPageHeader
+                title="Banho & Tosa"
+                subtitle="Agendamentos Banho & Tosa Fixo"
+                onBack={onBack}
+                actions={
+                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 justify-center">
+                        <AdminActionButton
+                            variant="primary"
+                            onClick={handleOpenAddModal}
+                            title="Adicionar Agendamento"
+                            icon={<SafeImage alt="Adicionar Agendamento" className="h-5 w-5" src="https://i.imgur.com/ZimMFxY.png" loading="eager" />}
+                        >
+                            Novo
+                        </AdminActionButton>
+                        <AdminActionButton
+                            variant="secondary"
+                            onClick={onOpenCloseDay}
+                            title="Bloquear Dias"
+                            icon={<SafeImage alt="Bloquear Dias" className="h-5 w-5 brightness-0 opacity-75 dark:brightness-100" src="https://i.imgur.com/BaVdolX.png" loading="eager" />}
+                        >
+                            Bloquear
+                        </AdminActionButton>
+                        <AdminActionButton
+                            variant="secondary"
+                            onClick={handleToggleAdminView}
+                            title={adminView === 'daily' ? 'Ver Todos' : 'Ver Calendário'}
+                            icon={adminView === 'daily' ? (
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
                                   <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
                                 </svg>
                             ) : (
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
                                   <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
                                 </svg>
                             )}
-                        </button>
-                        <button 
-                            onClick={onExportCsv} 
-                            disabled={isExporting}
-                            title="Exportar CSV" 
-                            className="flex-1 sm:flex-shrink-0 inline-flex items-center justify-center bg-pink-600 text-white font-semibold h-11 px-5 text-base rounded-lg hover:bg-pink-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none"
                         >
-                            {isExporting ? (
-                                <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                            {adminView === 'daily' ? 'Ver Todos' : 'Calendário'}
+                        </AdminActionButton>
+                        <AdminActionButton
+                            variant="secondary"
+                            onClick={onExportCsv}
+                            disabled={isExporting}
+                            title="Exportar CSV"
+                            icon={isExporting ? (
+                                <div className="w-5 h-5 border-2 border-pink-600 border-t-transparent rounded-full animate-spin" />
                             ) : (
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
                                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
                                 </svg>
                             )}
-                        </button>
+                        >
+                            Exportar
+                        </AdminActionButton>
                     </div>
-                </div>
-
-                <div className="mt-4">
+                }
+                search={
                     <div className="relative">
-                        <input type="text" placeholder="Buscar..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full pl-10 pr-4 py-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent" />
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><SearchIcon /></div>
+                        <input type="text" placeholder="Buscar pet, tutor ou telefone..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full h-11 pl-10 pr-4 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500/40 focus:border-pink-400 transition-all" />
+                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none"><SearchIcon /></div>
                     </div>
-                </div>
-            </div>
+                }
+            />
 
             {/* Search results */}
             {searchTerm.trim() && (
@@ -7355,15 +7389,15 @@ const PetMovelView: React.FC<PetMovelViewProps> = ({
                             <section className="mb-8 p-4 bg-white rounded-2xl shadow-sm animate-fadeIn"><Calendar selectedDate={selectedAdminDate} onDateChange={setSelectedAdminDate} /></section>
                             <section className="animate-fadeInUp">
                                 <div className="flex items-center justify-center mb-4">
-                                    <h2 className="text-2xl font-bold text-gray-700 pb-2 border-b-2 border-pink-200 whitespace-nowrap truncate text-center">Agendamentos - {selectedAdminDate.toLocaleDateString('pt-BR')}</h2>
+                                    <h2 className="text-lg sm:text-2xl font-bold text-gray-700 pb-2 border-b-2 border-pink-200 whitespace-nowrap truncate text-center">Agendamentos - {selectedAdminDate.toLocaleDateString('pt-BR')}</h2>
                                 </div>
                                 <div className="space-y-6">
-                                    <div className="flex gap-4 mb-6 w-full">
+                                    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 mb-6 w-full">
                                         <button
                                             onClick={() => setSelectedTab('scheduled')}
-                                            className={`flex-1 justify-center px-4 py-2 rounded-lg font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 flex items-center gap-2 ${selectedTab === 'scheduled'
+                                            className={`justify-center min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-2xl text-sm font-bold transition-all duration-200 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 flex items-center gap-2 ${selectedTab === 'scheduled'
                                                 ? 'bg-pink-600 text-white shadow-md'
-                                                : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
+                                                : 'admin-bg-card-override admin-border-override admin-text-secondary-override bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
                                                 }`}
                                         >
                                             Agendados
@@ -7373,9 +7407,9 @@ const PetMovelView: React.FC<PetMovelViewProps> = ({
                                         </button>
                                         <button
                                             onClick={() => setSelectedTab('completed')}
-                                            className={`flex-1 justify-center px-4 py-2 rounded-lg font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 flex items-center gap-2 ${selectedTab === 'completed'
+                                            className={`justify-center min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-2xl text-sm font-bold transition-all duration-200 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 flex items-center gap-2 ${selectedTab === 'completed'
                                                 ? 'bg-green-600 text-white shadow-md'
-                                                : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
+                                                : 'admin-bg-card-override admin-border-override admin-text-secondary-override bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
                                                 }`}
                                         >
                                             Concluídos
@@ -7522,7 +7556,7 @@ const EditClientModal: React.FC<{ client: Client; onClose: () => void; onClientU
 };
 
 
-const ClientsView: React.FC<{ refreshKey?: number }> = ({ refreshKey }) => {
+const ClientsView: React.FC<{ refreshKey?: number; onBack?: () => void }> = ({ refreshKey, onBack }) => {
     const [clients, setClients] = useState<Client[]>([]);
     const [monthlyClients, setMonthlyClients] = useState<MonthlyClient[]>([]);
     const [loading, setLoading] = useState(true);
@@ -7628,43 +7662,42 @@ const ClientsView: React.FC<{ refreshKey?: number }> = ({ refreshKey }) => {
             {editingClient && <EditClientModal client={editingClient} onClose={() => setEditingClient(null)} onClientUpdated={handleClientUpdated} />}
             {clientToDelete && <ConfirmationModal isOpen={!!clientToDelete} onClose={() => setClientToDelete(null)} onConfirm={handleConfirmDelete} title="Confirmar Exclusão" message={`Tem certeza que deseja excluir o cliente ${clientToDelete.name}?`} confirmText="Excluir" variant="danger" isLoading={isDeleting} />}
 
-            {/* Header com Design Premium (Igual ao de Mensalistas) */}
-            <div className="bg-white rounded-2xl shadow-md p-6 mb-6">
-                <div className="space-y-4">
-                    <div className="space-y-1">
-                        <h2 className="text-4xl font-bold text-pink-600 text-center" style={{ fontFamily: 'Lobster Two, cursive' }}>Meus Clientes</h2>
-                        <p className="text-sm text-gray-600 text-center font-medium">Agenda de contatos e clientes ativos</p>
-                    </div>
-                    <div className="flex gap-2 flex-wrap justify-center">
-                        <button
-                            onClick={() => setIsAddClientOpenMobile(prev => !prev)}
-                            title="Novo Cliente"
-                            className="flex-1 sm:flex-shrink-0 inline-flex items-center justify-center bg-pink-600 text-white font-semibold h-11 px-5 text-base rounded-lg hover:bg-pink-700 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none shadow-sm"
-                        >
-                            <SafeImage alt="Novo Cliente" className="h-6 w-6" src="https://i.imgur.com/19QrZ6g.png" />
-                        </button>
-                    </div>
-
-                    <div className="relative pt-2">
+            <AdminPageHeader
+                title="Meus Clientes"
+                subtitle="Agenda de contatos e clientes ativos"
+                onBack={onBack}
+                actions={
+                    <AdminActionButton
+                        variant="primary"
+                        onClick={() => setIsAddClientOpenMobile(prev => !prev)}
+                        title="Novo Cliente"
+                        className="w-full"
+                        icon={<SafeImage alt="Novo Cliente" className="h-5 w-5" src="https://i.imgur.com/19QrZ6g.png" />}
+                    >
+                        {isAddClientOpenMobile ? 'Fechar Formulário' : 'Novo Cliente'}
+                    </AdminActionButton>
+                }
+                search={
+                    <div className="relative">
                         <input
                             type="text"
-                            placeholder="Buscar..."
+                            placeholder="Buscar por nome ou telefone..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500/50 transition-all"
+                            className="w-full h-11 pl-10 pr-4 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500/40 focus:border-pink-400 transition-all"
                         />
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none pt-2">
+                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
                                 <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
                             </svg>
                         </div>
                     </div>
-                </div>
-            </div>
+                }
+            />
 
             {/* Formulário de Adição (Colapsável) */}
             {isAddClientOpenMobile && (
-                <div className="bg-white rounded-3xl shadow-lg border border-pink-100 p-8 animate-scaleIn">
+                <div className="bg-white rounded-3xl shadow-lg border border-pink-100 p-5 sm:p-8 animate-scaleIn">
                     <div className="flex justify-between items-center mb-6">
                         <h3 className="text-2xl font-bold text-gray-800">Novo Registro</h3>
                         <button onClick={() => setIsAddClientOpenMobile(false)} className="text-gray-400 hover:text-gray-600">
@@ -8561,13 +8594,14 @@ const updateClientPaymentStatusForMonth = (client: any, monthStr: string, newSta
 };
 
 const MonthlyClientsView: React.FC<{ 
+    onBack?: () => void;
     onAddClient: (initialCondo?: string) => void; 
     onDataChanged: () => void; 
     onOpenDashboard: () => void;
     onEmitNFe: (client: MonthlyClient) => void;
     emittingNFeId: string | null;
     fiscalNotesMap?: Record<string, string>;
-}> = ({ onAddClient, onDataChanged, onOpenDashboard, onEmitNFe, emittingNFeId, fiscalNotesMap }) => {
+}> = ({ onBack, onAddClient, onDataChanged, onOpenDashboard, onEmitNFe, emittingNFeId, fiscalNotesMap }) => {
     const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
 
     const handlePrevMonth = () => {
@@ -9125,31 +9159,27 @@ const MonthlyClientsView: React.FC<{
             {editingClient && <EditMonthlyClientModal client={editingClient} onClose={() => setEditingClient(null)} onMonthlyClientUpdated={handleUpdateSuccess} />}
             {deletingClient && <ConfirmationModal isOpen={!!deletingClient} onClose={() => setDeletingClient(null)} onConfirm={handleConfirmDelete} title="Confirmar Exclusão" message={`Tem certeza que deseja excluir o mensalista ${deletingClient.pet_name}? Todos os seus agendamentos futuros também serão removidos.`} confirmText="Excluir" variant="danger" isLoading={isDeleting} />}
 
-            <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 mb-6 relative overflow-hidden">
-                <div className="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-gradient-to-br from-pink-50 to-purple-50 rounded-full blur-2xl opacity-70 pointer-events-none"></div>
-                
-                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div className="flex items-center gap-4 text-center md:text-left mx-auto md:mx-0">
-                        <div>
-                            <h2 className="text-4xl font-bold text-pink-600" style={{ fontFamily: '"Lobster Two", cursive' }}>Mensalistas</h2>
-                            <p className="text-[11px] sm:text-sm text-gray-600 font-medium">Gestão de clientes mensalistas ativos</p>
-                        </div>
-                    </div>
-                    
-                    <div className="flex gap-3 flex-wrap md:flex-nowrap">
+            <AdminPageHeader
+                title="Mensalistas"
+                subtitle="Gestão de clientes mensalistas ativos"
+                onBack={onBack}
+                actions={
+                    <div className="flex flex-col gap-2.5">
                         {/* Seletor de Mês */}
-                        <div className="flex items-center bg-white border border-gray-200 rounded-xl px-3 py-1.5 shadow-sm hover:border-pink-300 transition-all gap-2 h-11 flex-1 md:flex-none justify-between md:justify-start">
+                        <div className="flex items-center bg-slate-50/70 border border-slate-200 rounded-2xl px-2 py-1 shadow-xs hover:border-pink-300 transition-all gap-2 min-h-[44px] h-11 justify-between">
                             <button
+                                type="button"
                                 onClick={handlePrevMonth}
-                                className="p-1 rounded-lg hover:bg-pink-50 text-gray-500 hover:text-pink-600 transition-colors"
+                                className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl hover:bg-white text-slate-500 hover:text-pink-600 transition-colors active:scale-95"
                                 title="Mês Anterior"
+                                aria-label="Mês Anterior"
                             >
                                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
                                 </svg>
                             </button>
                             
-                            <div className="relative flex items-center font-bold text-gray-700 text-sm whitespace-nowrap min-w-[110px] justify-center gap-1 cursor-pointer">
+                            <div className="relative flex items-center font-bold text-slate-700 text-sm whitespace-nowrap min-w-[120px] justify-center gap-1 cursor-pointer">
                                 <span className="font-outfit text-pink-600">{getMonthName(selectedDate)}/{selectedDate.getFullYear()}</span>
                                 <input
                                     type="month"
@@ -9164,9 +9194,11 @@ const MonthlyClientsView: React.FC<{
                             </div>
                             
                             <button
+                                type="button"
                                 onClick={handleNextMonth}
-                                className="p-1 rounded-lg hover:bg-pink-50 text-gray-500 hover:text-pink-600 transition-colors"
+                                className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl hover:bg-white text-slate-500 hover:text-pink-600 transition-colors active:scale-95"
                                 title="Próximo Mês"
+                                aria-label="Próximo Mês"
                             >
                                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
@@ -9174,90 +9206,98 @@ const MonthlyClientsView: React.FC<{
                             </button>
                         </div>
 
-                        <div className="flex gap-2 sm:gap-3 flex-nowrap w-full sm:w-auto overflow-x-auto no-scrollbar items-center pb-1 sm:pb-0">
-                            <button
+                        <div className="flex gap-2 items-center">
+                            <AdminActionButton
+                                variant="primary"
                                 onClick={() => onAddClient(filterCondominium || undefined)}
-                                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-pink-600 to-pink-700 text-white font-bold h-11 px-3 sm:px-6 rounded-xl hover:from-pink-700 hover:to-pink-800 transition-all shadow-md hover:shadow-lg focus:ring-2 focus:ring-pink-500 focus:ring-offset-2 shrink-0"
+                                className="flex-1"
+                                icon={
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 11a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1v-1z" />
+                                    </svg>
+                                }
                             >
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 sm:h-7 sm:w-7 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
-                                    <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 11a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1v-1z" />
-                                </svg>
-                                <span className="whitespace-nowrap text-sm sm:text-base truncate">Novo Mensalista</span>
-                            </button>
+                                Novo Mensalista
+                            </AdminActionButton>
                             
-                            <button
+                            <AdminActionButton
+                                variant={showFilterPanel ? 'ghost' : 'secondary'}
                                 onClick={() => setShowFilterPanel(!showFilterPanel)}
-                                className={`shrink-0 inline-flex items-center justify-center bg-white text-gray-700 font-bold h-11 w-11 rounded-xl hover:bg-gray-50 transition-all shadow-sm border ${showFilterPanel ? 'border-pink-300 bg-pink-50 text-pink-700' : 'border-gray-200 hover:border-gray-300'} focus:ring-2 focus:ring-gray-200`}
+                                className="w-11 px-0 shrink-0"
                                 title="Filtros"
-                            >
-                                <svg 
-                                    className={`w-5 h-5 transition-transform duration-300 ${showFilterPanel ? 'rotate-180' : ''}`} 
-                                    fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                >
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-                                </svg>
-                            </button>
+                                aria-label="Filtros"
+                                icon={
+                                    <svg 
+                                        className={`w-5 h-5 transition-transform duration-300 ${showFilterPanel ? 'rotate-180' : ''}`} 
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    >
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                                    </svg>
+                                }
+                            />
 
-                            <button
+                            <AdminActionButton
+                                variant="secondary"
                                 onClick={() => setViewMode(prev => prev === 'cards' ? 'stack' : prev === 'stack' ? 'folders' : 'cards')}
                                 title={viewMode === 'cards' ? 'Modo Cartões' : viewMode === 'stack' ? 'Modo Pilha' : 'Modo Pastas'}
-                                className="shrink-0 inline-flex items-center justify-center bg-white text-gray-700 font-bold h-11 w-11 rounded-xl hover:bg-gray-50 transition-all shadow-sm border border-gray-200 hover:border-gray-300 focus:ring-2 focus:ring-gray-200"
-                            >
-                                <div className="relative w-5 h-5">
-                                    {/* Modo Cartões (Arrastar pro lado) - ViewColumns */}
-                                    <svg 
-                                        className={`absolute inset-0 w-5 h-5 transition-all duration-300 ${viewMode === 'cards' ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-50 -rotate-90'}`} 
-                                        fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                    >
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 4.5v15m6-15v15m-10.5-15h15c.828 0 1.5.672 1.5 1.5v12c0 .828-.672 1.5-1.5 1.5h-15c-.828 0-1.5-.672-1.5-1.5v-12c0-.828.672-1.5 1.5-1.5z" />
-                                    </svg>
+                                aria-label={viewMode === 'cards' ? 'Modo Cartões' : viewMode === 'stack' ? 'Modo Pilha' : 'Modo Pastas'}
+                                className="w-11 px-0 shrink-0"
+                                icon={
+                                    <div className="relative w-5 h-5">
+                                        <svg 
+                                            className={`absolute inset-0 w-5 h-5 transition-all duration-300 ${viewMode === 'cards' ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-50 -rotate-90'}`} 
+                                            fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        >
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 4.5v15m6-15v15m-10.5-15h15c.828 0 1.5.672 1.5 1.5v12c0 .828-.672 1.5-1.5 1.5h-15c-.828 0-1.5-.672-1.5-1.5v-12c0-.828.672-1.5 1.5-1.5z" />
+                                        </svg>
+                                        <svg 
+                                            className={`absolute inset-0 w-5 h-5 transition-all duration-300 ${viewMode === 'stack' ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-50 rotate-90'}`} 
+                                            fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        >
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
+                                        </svg>
+                                        <svg 
+                                            className={`absolute inset-0 w-5 h-5 transition-all duration-300 ${viewMode === 'folders' ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-50 rotate-90'}`} 
+                                            fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        >
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                                        </svg>
+                                    </div>
+                                }
+                            />
 
-                                    {/* Modo Pilha - Square 3 Stack 3D */}
-                                    <svg 
-                                        className={`absolute inset-0 w-5 h-5 transition-all duration-300 ${viewMode === 'stack' ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-50 rotate-90'}`} 
-                                        fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                    >
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
-                                    </svg>
-
-                                    {/* Modo Pastas */}
-                                    <svg 
-                                        className={`absolute inset-0 w-5 h-5 transition-all duration-300 ${viewMode === 'folders' ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-50 rotate-90'}`} 
-                                        fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                    >
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-                                    </svg>
-                                </div>
-                            </button>
-
-
-                            <button
+                            <AdminActionButton
+                                variant="emerald"
                                 onClick={handleCobrancaMensalistas}
-                                className="shrink-0 inline-flex items-center justify-center bg-white text-green-600 font-bold h-11 w-11 rounded-xl hover:bg-green-50 transition-all shadow-sm border border-gray-200 hover:border-green-300 focus:ring-2 focus:ring-green-200"
+                                className="w-11 px-0 shrink-0"
                                 title="Cobrar Mensalistas Pendentes"
-                            >
-                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                            </button>
+                                aria-label="Cobrar Mensalistas Pendentes"
+                                icon={
+                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                }
+                            />
                         </div>
                     </div>
-                </div>
-                <div className="mt-6 relative z-10">
-                    <input
-                        type="text"
-                        placeholder="Buscar por nome do pet ou tutor..."
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full pl-10 pr-4 py-3.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
-                    />
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
-                        </svg>
+                }
+                search={
+                    <div className="relative">
+                        <input
+                            type="text"
+                            placeholder="Buscar por nome do pet ou tutor..."
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            className="w-full h-11 pl-10 pr-4 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500/40 focus:border-pink-400 transition-all"
+                        />
+                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
+                            </svg>
+                        </div>
                     </div>
-                </div>
-            </div>
+                }
+            />
 
             {/* Painel de Filtros */}
             <div 
@@ -15838,7 +15878,7 @@ const HOTEL_SELECT_COLUMNS = [
 ].join(',');
 
 // Hotel View Component for managing hotel registrations
-const HotelView: React.FC<{ refreshKey?: number; setShowHotelStatistics?: (show: boolean) => void }> = ({ refreshKey, setShowHotelStatistics }) => {
+const HotelView: React.FC<{ refreshKey?: number; onBack?: () => void; setShowHotelStatistics?: (show: boolean) => void }> = ({ refreshKey, onBack, setShowHotelStatistics }) => {
     const [registrations, setRegistrations] = useState<HotelRegistration[]>(() => {
         try {
             const cached = localStorage.getItem('cached_hotel_registrations');
@@ -17208,148 +17248,142 @@ const HotelView: React.FC<{ refreshKey?: number; setShowHotelStatistics?: (show:
     };
 
     return (
-        <div className="space-y-6">
-            <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 mb-6 relative overflow-hidden">
-                <div className="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-gradient-to-br from-pink-50 to-purple-50 rounded-full blur-2xl opacity-70 pointer-events-none"></div>
-                
-                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div className="flex items-center gap-4 text-center md:text-left mx-auto md:mx-0">
-                        <div>
-                            <h2 className="text-4xl font-bold text-pink-600" style={{ fontFamily: '"Lobster Two", cursive' }}>Hotel Pet</h2>
-                            <p className="text-[11px] sm:text-sm text-gray-600 font-medium">Gestão de hospedagens e pets ativos</p>
-                        </div>
-                    </div>
-                    
-                    <div className="flex gap-3">
-                        <button
-                            onClick={() => setIsAddFormOpen(true)}
-                            className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 bg-gradient-to-r from-pink-600 to-pink-700 text-white font-bold h-11 px-6 rounded-xl hover:from-pink-700 hover:to-pink-800 transition-all shadow-md hover:shadow-lg focus:ring-2 focus:ring-pink-500 focus:ring-offset-2"
-                        >
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" viewBox="0 0 20 20" fill="currentColor">
+        <div className="space-y-5">
+            <AdminPageHeader
+                title="Hotel Pet"
+                subtitle="Gestão de hospedagens e pets ativos"
+                onBack={onBack}
+                actions={
+                    <AdminActionButton
+                        variant="primary"
+                        onClick={() => setIsAddFormOpen(true)}
+                        className="w-full sm:w-auto"
+                        icon={
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                                 <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 11a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1v-1z" />
                             </svg>
-                            <span>Nova Reserva</span>
-                        </button>
-
+                        }
+                    >
+                        Nova Reserva
+                    </AdminActionButton>
+                }
+                bottomSlot={
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                        <div className="bg-green-50/90 rounded-2xl p-3 border border-green-100 flex items-center gap-2.5 min-w-0">
+                            <div className="w-9 h-9 bg-green-200/80 rounded-xl flex items-center justify-center shrink-0">
+                                <span className="relative flex h-2.5 w-2.5">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-600"></span>
+                                </span>
+                            </div>
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[10px] font-bold text-green-700 uppercase tracking-wider truncate">No Hotel</p>
+                                <p className="text-xl font-black text-green-900 tabular-nums leading-tight">{currentInHotel.length}</p>
+                            </div>
+                        </div>
+                        <div className="bg-blue-50/90 rounded-2xl p-3 border border-blue-100 flex items-center gap-2.5 min-w-0">
+                            <div className="w-9 h-9 bg-blue-200/80 text-blue-700 rounded-xl flex items-center justify-center shrink-0">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            </div>
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[10px] font-bold text-blue-700 uppercase tracking-wider truncate">Aprovados</p>
+                                <p className="text-xl font-black text-blue-900 tabular-nums leading-tight">{approved.length}</p>
+                            </div>
+                        </div>
+                        <div className="bg-yellow-50/90 rounded-2xl p-3 border border-yellow-100 flex items-center gap-2.5 min-w-0">
+                            <div className="w-9 h-9 bg-yellow-200/80 text-yellow-700 rounded-xl flex items-center justify-center shrink-0">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            </div>
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[10px] font-bold text-yellow-700 uppercase tracking-wider truncate">Pendentes</p>
+                                <p className="text-xl font-black text-yellow-900 tabular-nums leading-tight">{analysis.length}</p>
+                            </div>
+                        </div>
+                        <div className="bg-purple-50/90 rounded-2xl p-3 border border-purple-100 flex items-center gap-2.5 min-w-0">
+                            <div className="w-9 h-9 bg-purple-200/80 text-purple-700 rounded-xl flex items-center justify-center shrink-0">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                            </div>
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[10px] font-bold text-purple-700 uppercase tracking-wider truncate">Diárias</p>
+                                <p className="text-xl font-black text-purple-900 tabular-nums leading-tight">{daycareDiarias.length}</p>
+                            </div>
+                        </div>
+                        <div className="bg-indigo-50/90 rounded-2xl p-3 border border-indigo-100 flex items-center gap-2.5 min-w-0 col-span-2 sm:col-span-1">
+                            <div className="w-9 h-9 bg-indigo-200/80 text-indigo-700 rounded-xl flex items-center justify-center shrink-0">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                            </div>
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider truncate">Pernoites</p>
+                                <p className="text-xl font-black text-indigo-900 tabular-nums leading-tight">{daycarePernoites.length}</p>
+                            </div>
+                        </div>
                     </div>
-                </div>
-
-                {/* Resumo Rápido */}
-                <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2 sm:gap-4 mt-6 sm:mt-8 relative z-10 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-1">
-                    <div className="bg-green-50 rounded-xl p-2 sm:p-4 border border-green-100 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-4 overflow-hidden snap-start shrink-0 min-w-[70vw] md:min-w-0">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-green-200 rounded-full flex items-center justify-center shrink-0">
-                            <span className="relative flex h-2 w-2 sm:h-3 sm:w-3">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 sm:h-3 sm:w-3 bg-green-600"></span>
-                            </span>
-                        </div>
-                        <div className="min-w-0 flex-1 w-full">
-                            <p className="text-[9px] sm:text-xs font-bold text-green-700 uppercase tracking-wider truncate">No Hotel</p>
-                            <p className="text-lg sm:text-2xl font-black text-green-900 truncate">{currentInHotel.length}</p>
-                        </div>
-                    </div>
-                    <div className="bg-blue-50 rounded-xl p-2 sm:p-4 border border-blue-100 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-4 overflow-hidden snap-start shrink-0 min-w-[70vw] md:min-w-0">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-blue-200 text-blue-700 rounded-full flex items-center justify-center shrink-0 font-bold">
-                            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        </div>
-                        <div className="min-w-0 flex-1 w-full">
-                            <p className="text-[9px] sm:text-xs font-bold text-blue-700 uppercase tracking-wider truncate">Aprovados</p>
-                            <p className="text-lg sm:text-2xl font-black text-blue-900 truncate">{approved.length}</p>
-                        </div>
-                    </div>
-                    <div className="bg-yellow-50 rounded-xl p-2 sm:p-4 border border-yellow-100 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-4 overflow-hidden snap-start shrink-0 min-w-[70vw] md:min-w-0">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-yellow-200 text-yellow-700 rounded-full flex items-center justify-center shrink-0 font-bold">
-                            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        </div>
-                        <div className="min-w-0 flex-1 w-full">
-                            <p className="text-[9px] sm:text-xs font-bold text-yellow-700 uppercase tracking-wider truncate">Pendentes</p>
-                            <p className="text-lg sm:text-2xl font-black text-yellow-900 truncate">{analysis.length}</p>
-                        </div>
-                    </div>
-                    <div className="bg-purple-50 rounded-xl p-2 sm:p-4 border border-purple-100 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-4 overflow-hidden snap-start shrink-0 min-w-[70vw] md:min-w-0">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-purple-200 text-purple-700 rounded-full flex items-center justify-center shrink-0 font-bold">
-                            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                        </div>
-                        <div className="min-w-0 flex-1 w-full">
-                            <p className="text-[9px] sm:text-xs font-bold text-purple-700 uppercase tracking-wider truncate">Diárias</p>
-                            <p className="text-lg sm:text-2xl font-black text-purple-900 truncate">{daycareDiarias.length}</p>
-                        </div>
-                    </div>
-                    <div className="bg-indigo-50 rounded-xl p-2 sm:p-4 border border-indigo-100 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-4 overflow-hidden snap-start shrink-0 min-w-[70vw] md:min-w-0">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-indigo-200 text-indigo-700 rounded-full flex items-center justify-center shrink-0 font-bold">
-                            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
-                        </div>
-                        <div className="min-w-0 flex-1 w-full">
-                            <p className="text-[9px] sm:text-xs font-bold text-indigo-700 uppercase tracking-wider truncate">Pernoites</p>
-                            <p className="text-lg sm:text-2xl font-black text-indigo-900 truncate">{daycarePernoites.length}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                }
+            />
 
             {(filteredRegistrations.length > 0 || daycareEnrollmentsForHotel.length > 0) ? (
-                <div className="space-y-6">
-                    <div className="flex items-center gap-2 p-1.5 bg-gray-100/80 backdrop-blur-sm rounded-2xl w-full sm:w-auto overflow-x-auto custom-scrollbar-hide">
+                <div className="space-y-5">
+                    <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 p-1.5 bg-slate-100/90 rounded-2xl w-full sm:w-auto sm:overflow-x-auto custom-scrollbar-hide border border-slate-200/60">
                         <button
                             onClick={() => setActiveTab('in_hotel')}
-                            className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition-all duration-300 ${activeTab === 'in_hotel' ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200/50'}`}
+                            className={`min-h-[40px] px-3 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 ${activeTab === 'in_hotel' ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' : 'text-slate-500 hover:text-slate-800'}`}
                         >
-                            <div className="flex items-center justify-center gap-2">
+                            <div className="flex items-center justify-center gap-1.5">
                                 {activeTab === 'in_hotel' && (
-                                    <span className="relative flex h-2 w-2">
+                                    <span className="relative flex h-2 w-2 shrink-0">
                                         <span className="absolute inline-flex h-full w-full rounded-full opacity-75 bg-pink-400 animate-ping"></span>
                                         <span className="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
                                     </span>
                                 )}
-                                No Hotel Hoje
+                                <span className="truncate">No Hotel Hoje</span>
                             </div>
                         </button>
                         <button
                             onClick={() => setActiveTab('approved')}
-                            className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition-all duration-300 ${activeTab === 'approved' ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200/50'}`}
+                            className={`min-h-[40px] px-3 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 truncate ${activeTab === 'approved' ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' : 'text-slate-500 hover:text-slate-800'}`}
                         >
-                            Hospedagens Aprovadas
+                            Aprovadas
                         </button>
                         <button
                             onClick={() => setActiveTab('analysis')}
-                            className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition-all duration-300 flex items-center justify-center gap-2 ${activeTab === 'analysis' ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200/50'}`}
+                            className={`min-h-[40px] px-3 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 flex items-center justify-center gap-1.5 ${activeTab === 'analysis' ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' : 'text-slate-500 hover:text-slate-800'}`}
                         >
-                            Aprovação Pendente
+                            <span className="truncate">Pendentes</span>
                             {analysis.length > 0 && (
-                                <span className={`text-[10px] px-2 py-0.5 rounded-full ${activeTab === 'analysis' ? 'bg-pink-100 text-pink-700' : 'bg-red-500 text-white'}`}>{analysis.length}</span>
+                                <span className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ${activeTab === 'analysis' ? 'bg-pink-100 text-pink-700' : 'bg-red-500 text-white'}`}>{analysis.length}</span>
                             )}
                         </button>
                         <button
                             onClick={() => setActiveTab('diaria')}
-                            className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition-all duration-300 ${activeTab === 'diaria' ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200/50'}`}
+                            className={`min-h-[40px] px-3 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 ${activeTab === 'diaria' ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' : 'text-slate-500 hover:text-slate-800'}`}
                         >
-                            <div className="flex items-center justify-center gap-2">
+                            <div className="flex items-center justify-center gap-1.5">
                                 {activeTab === 'diaria' && (
-                                    <span className="relative flex h-2 w-2">
+                                    <span className="relative flex h-2 w-2 shrink-0">
                                         <span className="absolute inline-flex h-full w-full rounded-full opacity-75 bg-pink-400 animate-ping"></span>
                                         <span className="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
                                     </span>
                                 )}
-                                Diárias (Creche)
+                                <span className="truncate">Diárias</span>
                             </div>
                         </button>
                         <button
                             onClick={() => setActiveTab('pernoite')}
-                            className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition-all duration-300 ${activeTab === 'pernoite' ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200/50'}`}
+                            className={`min-h-[40px] px-3 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 ${activeTab === 'pernoite' ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' : 'text-slate-500 hover:text-slate-800'}`}
                         >
-                            <div className="flex items-center justify-center gap-2">
+                            <div className="flex items-center justify-center gap-1.5">
                                 {activeTab === 'pernoite' && (
-                                    <span className="relative flex h-2 w-2">
+                                    <span className="relative flex h-2 w-2 shrink-0">
                                         <span className="absolute inline-flex h-full w-full rounded-full opacity-75 bg-pink-400 animate-ping"></span>
                                         <span className="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
                                     </span>
                                 )}
-                                Pernoites (Creche)
+                                <span className="truncate">Pernoites</span>
                             </div>
                         </button>
                         <button
                             onClick={() => setActiveTab('archived')}
-                            className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition-all duration-300 ${activeTab === 'archived' ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200/50'}`}
+                            className={`min-h-[40px] px-3 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 truncate ${activeTab === 'archived' ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' : 'text-slate-500 hover:text-slate-800'}`}
                         >
                             Arquivados
                         </button>
@@ -18283,7 +18317,7 @@ const DaycareBirthdaysModal: React.FC<{
     );
 };
 
-const DaycareView: React.FC<{ refreshKey?: number; onFiscalNote?: (enrollment: DaycareRegistration) => void; emittingNFeId?: string | null; fiscalNotesMap?: Record<string, string>; onNavigate?: (view: string) => void }> = ({ refreshKey, onFiscalNote, emittingNFeId, fiscalNotesMap, onNavigate }) => {
+const DaycareView: React.FC<{ refreshKey?: number; onBack?: () => void; onFiscalNote?: (enrollment: DaycareRegistration) => void; emittingNFeId?: string | null; fiscalNotesMap?: Record<string, string>; onNavigate?: (view: string) => void }> = ({ refreshKey, onBack, onFiscalNote, emittingNFeId, fiscalNotesMap, onNavigate }) => {
     // Cache-first: hydrate state synchronously from localStorage before any network call
     const [enrollments, setEnrollments] = useState<DaycareRegistration[]>(() => {
         try {
@@ -19486,145 +19520,143 @@ const DaycareView: React.FC<{ refreshKey?: number; onFiscalNote?: (enrollment: D
                 />
             )}
 
-            <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 mb-6 relative overflow-hidden">
-                <div className="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-gradient-to-br from-pink-50 to-purple-50 rounded-full blur-2xl opacity-70 pointer-events-none"></div>
-                
-                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div className="flex items-center gap-4 text-center md:text-left mx-auto md:mx-0">
-                        <div>
-                            <h2 className="text-4xl font-bold text-pink-600" style={{ fontFamily: '"Lobster Two", cursive' }}>Creche Pet</h2>
-                            <p className="text-[11px] sm:text-sm text-gray-600 font-medium">Gestão de matrículas e pets ativos</p>
-                        </div>
-                    </div>
-                    
-                    <div className="flex gap-3">
-                        <button
+            <AdminPageHeader
+                title="Creche Pet"
+                subtitle="Gestão de matrículas e pets ativos"
+                onBack={onBack}
+                actions={
+                    <div className="flex gap-2 items-center">
+                        <AdminActionButton
+                            variant="primary"
                             onClick={() => setIsAddFormOpen(true)}
-                            className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 bg-gradient-to-r from-pink-600 to-pink-700 text-white font-bold h-11 px-6 rounded-xl hover:from-pink-700 hover:to-pink-800 transition-all shadow-md hover:shadow-lg focus:ring-2 focus:ring-pink-500 focus:ring-offset-2"
+                            className="flex-1 sm:flex-none"
+                            icon={<UserPlusIcon className="w-5 h-5" />}
                         >
-                            <UserPlusIcon className="w-5 h-5" />
-                            <span>Nova Matrícula</span>
-                        </button>
+                            Nova Matrícula
+                        </AdminActionButton>
 
-
-                        <button
+                        <AdminActionButton
+                            variant="emerald"
                             onClick={handleCobrancaCreche}
-                            className="inline-flex items-center justify-center bg-white text-green-600 font-bold h-11 w-11 rounded-xl hover:bg-green-50 transition-all shadow-sm border border-gray-200 hover:border-green-300 focus:ring-2 focus:ring-green-200"
+                            className="w-11 px-0 shrink-0"
                             title="Cobrar Matrículas Pendentes"
+                            aria-label="Cobrar Matrículas Pendentes"
+                            icon={
+                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            }
+                        />
+                    </div>
+                }
+                bottomSlot={
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                        <div className="bg-green-50/90 rounded-2xl p-3 border border-green-100 flex items-center gap-2.5 min-w-0">
+                            <div className="w-9 h-9 bg-green-200/80 rounded-xl flex items-center justify-center shrink-0">
+                                <span className="relative flex h-2.5 w-2.5">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-600"></span>
+                                </span>
+                            </div>
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[10px] font-bold text-green-700 uppercase tracking-wider truncate">Na Creche</p>
+                                <p className="text-xl font-black text-green-900 tabular-nums leading-tight">{petsInDaycareNow.length}</p>
+                            </div>
+                        </div>
+                        <div className="bg-blue-50/90 rounded-2xl p-3 border border-blue-100 flex items-center gap-2.5 min-w-0">
+                            <div className="w-9 h-9 bg-blue-200/80 text-blue-700 rounded-xl flex items-center justify-center shrink-0">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            </div>
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[10px] font-bold text-blue-700 uppercase tracking-wider truncate">Aprovados</p>
+                                <p className="text-xl font-black text-blue-900 tabular-nums leading-tight">{categorizedEnrollments.approved.length}</p>
+                            </div>
+                        </div>
+                        <div className="bg-yellow-50/90 rounded-2xl p-3 border border-yellow-100 flex items-center gap-2.5 min-w-0">
+                            <div className="w-9 h-9 bg-yellow-200/80 text-yellow-700 rounded-xl flex items-center justify-center shrink-0">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            </div>
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[10px] font-bold text-yellow-700 uppercase tracking-wider truncate">Pendentes</p>
+                                <p className="text-xl font-black text-yellow-900 tabular-nums leading-tight">{categorizedEnrollments.pending.length}</p>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setSelectedBirthdayMonth(new Date().getMonth());
+                                setIsBirthdayModalOpen(true);
+                            }}
+                            className="bg-purple-50/90 rounded-2xl p-3 border border-purple-100 flex items-center gap-2.5 min-w-0 text-left hover:shadow-sm transition-all active:scale-[0.98]"
                         >
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
+                            <div className="w-9 h-9 bg-purple-200/80 text-purple-700 rounded-xl flex items-center justify-center shrink-0 text-base">
+                                🎂
+                            </div>
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[10px] font-bold text-purple-700 uppercase tracking-wider truncate">Aniversariantes</p>
+                                <p className="text-xl font-black text-purple-900 tabular-nums leading-tight">{currentMonthBirthdayCount}</p>
+                            </div>
                         </button>
                     </div>
-                </div>
-
-                {/* Resumo Rápido */}
-                <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 mt-6 sm:mt-8 relative z-10 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-1">
-                    <div className="bg-green-50 rounded-xl p-2 sm:p-4 border border-green-100 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-4 overflow-hidden snap-start shrink-0 min-w-[70vw] md:min-w-0">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-green-200 rounded-full flex items-center justify-center shrink-0">
-                            <span className="relative flex h-2 w-2 sm:h-3 sm:w-3">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 sm:h-3 sm:w-3 bg-green-600"></span>
-                            </span>
-                        </div>
-                        <div className="min-w-0 flex-1 w-full">
-                            <p className="text-[9px] sm:text-xs font-bold text-green-700 uppercase tracking-wider truncate">Na Creche</p>
-                            <p className="text-lg sm:text-2xl font-black text-green-900 truncate">{petsInDaycareNow.length}</p>
-                        </div>
-                    </div>
-                    <div className="bg-blue-50 rounded-xl p-2 sm:p-4 border border-blue-100 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-4 overflow-hidden snap-start shrink-0 min-w-[70vw] md:min-w-0">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-blue-200 text-blue-700 rounded-full flex items-center justify-center shrink-0 font-bold">
-                            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        </div>
-                        <div className="min-w-0 flex-1 w-full">
-                            <p className="text-[9px] sm:text-xs font-bold text-blue-700 uppercase tracking-wider truncate">Aprovados</p>
-                            <p className="text-lg sm:text-2xl font-black text-blue-900 truncate">{categorizedEnrollments.approved.length}</p>
-                        </div>
-                    </div>
-                    <div className="bg-yellow-50 rounded-xl p-2 sm:p-4 border border-yellow-100 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-4 overflow-hidden snap-start shrink-0 min-w-[70vw] md:min-w-0">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-yellow-200 text-yellow-700 rounded-full flex items-center justify-center shrink-0 font-bold">
-                            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        </div>
-                        <div className="min-w-0 flex-1 w-full">
-                            <p className="text-[9px] sm:text-xs font-bold text-yellow-700 uppercase tracking-wider truncate">Pendentes</p>
-                            <p className="text-lg sm:text-2xl font-black text-yellow-900 truncate">{categorizedEnrollments.pending.length}</p>
-                        </div>
-                    </div>
-                    <div 
-                        onClick={() => {
-                            setSelectedBirthdayMonth(new Date().getMonth());
-                            setIsBirthdayModalOpen(true);
-                        }}
-                        className="bg-purple-50 rounded-xl p-2 sm:p-4 border border-purple-100 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-4 overflow-hidden cursor-pointer hover:shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] snap-start shrink-0 min-w-[70vw] md:min-w-0"
-                    >
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 bg-purple-200 text-purple-700 rounded-full flex items-center justify-center shrink-0 font-bold text-base sm:text-lg">
-                            🎂
-                        </div>
-                        <div className="min-w-0 flex-1 w-full">
-                            <p className="text-[9px] sm:text-xs font-bold text-purple-700 uppercase tracking-wider truncate">Aniversariantes</p>
-                            <p className="text-lg sm:text-2xl font-black text-purple-900 truncate">{currentMonthBirthdayCount}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                }
+            />
 
             {loading ? <div className="flex justify-center py-16"><LoadingSpinner /></div> : (
-                <div className="space-y-6">
+                <div className="space-y-5">
                     {/* Tabs Navigation */}
-                    <div className="flex items-center gap-2 p-1.5 bg-gray-100/80 backdrop-blur-sm rounded-2xl w-full sm:w-auto overflow-x-auto custom-scrollbar-hide">
+                    <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 p-1.5 bg-slate-100/90 rounded-2xl w-full sm:w-auto border border-slate-200/60">
                         <button
                             onClick={() => setActiveTab('inDaycare')}
-                            className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition-all duration-300 ${
+                            className={`min-h-[40px] px-3 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 ${
                                 activeTab === 'inDaycare' 
                                     ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' 
-                                    : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200/50'
+                                    : 'text-slate-500 hover:text-slate-800'
                             }`}
                         >
-                            <div className="flex items-center justify-center gap-2">
-                                <span className="relative flex h-2 w-2">
+                            <div className="flex items-center justify-center gap-1.5">
+                                <span className="relative flex h-2 w-2 shrink-0">
                                     <span className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${activeTab === 'inDaycare' ? 'bg-pink-400 animate-ping' : 'bg-gray-400'}`}></span>
                                     <span className={`relative inline-flex rounded-full h-2 w-2 ${activeTab === 'inDaycare' ? 'bg-pink-500' : 'bg-gray-500'}`}></span>
                                 </span>
-                                Na Creche Hoje
+                                <span className="truncate">Na Creche Hoje</span>
                             </div>
                         </button>
                         <button
                             onClick={() => setActiveTab('approved')}
-                            className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition-all duration-300 ${
+                            className={`min-h-[40px] px-3 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 truncate ${
                                 activeTab === 'approved' 
                                     ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' 
-                                    : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200/50'
+                                    : 'text-slate-500 hover:text-slate-800'
                             }`}
                         >
                             Matrículas Ativas
                         </button>
                         <button
                             onClick={() => setActiveTab('pending')}
-                            className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition-all duration-300 flex items-center justify-center gap-2 ${
+                            className={`min-h-[40px] px-3 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 flex items-center justify-center gap-1.5 ${
                                 activeTab === 'pending' 
                                     ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' 
-                                    : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200/50'
+                                    : 'text-slate-500 hover:text-slate-800'
                             }`}
                         >
-                            Aprovação Pendente
+                            <span className="truncate">Pendentes</span>
                             {categorizedEnrollments.pending.length > 0 && (
-                                <span className="bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full">
+                                <span className="bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded-full shrink-0">
                                     {categorizedEnrollments.pending.length}
                                 </span>
                             )}
                         </button>
                         <button
                             onClick={() => setActiveTab('history')}
-                            className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-bold text-sm whitespace-nowrap transition-all duration-300 flex items-center justify-center gap-2 ${
+                            className={`min-h-[40px] px-3 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 flex items-center justify-center gap-1.5 ${
                                 activeTab === 'history' 
                                     ? 'bg-white text-pink-600 shadow-sm ring-1 ring-black/5' 
-                                    : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200/50'
+                                    : 'text-slate-500 hover:text-slate-800'
                             }`}
                         >
-                            Histórico
+                            <span className="truncate">Histórico</span>
                             {categorizedEnrollments.history.length > 0 && (
-                                <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${activeTab === 'history' ? 'bg-pink-100 text-pink-700' : 'bg-gray-200 text-gray-700'}`}>
+                                <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold shrink-0 ${activeTab === 'history' ? 'bg-pink-100 text-pink-700' : 'bg-gray-200 text-gray-700'}`}>
                                     {categorizedEnrollments.history.length}
                                 </span>
                             )}
@@ -19703,147 +19735,160 @@ const ResumoView: React.FC<{
     }, [todayAppointments]);
 
     return (
-        <div className="animate-fadeIn p-4 space-y-6 max-w-xl mx-auto pb-20">
+        <div className="animate-fadeIn px-1 sm:px-2 py-2 space-y-5 max-w-xl mx-auto pb-20">
             {/* Header */}
-            <div className="flex flex-col items-center mb-8 mt-2">
-                <h1 className="text-4xl font-extrabold text-pink-600 mb-1" style={{ fontFamily: '"Lobster Two", cursive' }}>Resumo do Dia</h1>
-                <p className="text-gray-500 font-medium">{new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }).format(now)}</p>
+            <div className="flex flex-col items-center pt-1 pb-1">
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-pink-600 mb-0.5 leading-tight" style={{ fontFamily: '"Lobster Two", cursive' }}>Resumo do Dia</h1>
+                <p className="text-xs sm:text-sm text-slate-500 font-medium capitalize">
+                    {new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: '2-digit', month: 'long', year: 'numeric' }).format(now)}
+                </p>
             </div>
 
             {/* Summary Cards */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 {/* Banho & Tosa */}
-                <div className="bg-white rounded-3xl p-5 shadow-sm border border-pink-100 flex flex-col items-center text-center relative overflow-hidden group">
-                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pink-200 to-pink-100"></div>
-                    <div className="w-12 h-12 bg-pink-50 rounded-2xl flex items-center justify-center mb-3 transition-transform group-hover:scale-110">
+                <button
+                    type="button"
+                    onClick={() => setActiveView('petMovel')}
+                    className="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-pink-100/90 flex flex-col items-center text-center relative overflow-hidden group active:scale-[0.98] transition-all hover:border-pink-200"
+                >
+                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pink-300 to-pink-100"></div>
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 bg-pink-50 rounded-2xl flex items-center justify-center mb-2.5 transition-transform group-hover:scale-110">
                         <BathTosaIcon />
                     </div>
-                    <span className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1">Banho & Tosa</span>
-                    <span className="text-5xl font-black text-pink-600 mb-3 drop-shadow-sm">{stats.banhoTosa.total}</span>
-                    <div className="w-full flex justify-between text-[10px] font-bold text-gray-500 mb-4">
+                    <span className="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-0.5">Banho & Tosa</span>
+                    <span className="text-4xl sm:text-5xl font-black text-pink-600 mb-2.5 tabular-nums leading-none">{stats.banhoTosa.total}</span>
+                    <div className="w-full flex justify-between items-center text-[10px] font-semibold text-slate-500 mb-3">
                         <div className="flex flex-col items-center flex-1">
-                            <span>Agendados</span>
-                            <span className="text-pink-600 font-black">{stats.banhoTosa.scheduled}</span>
+                            <span>Agend.</span>
+                            <span className="text-pink-600 font-black text-xs tabular-nums">{stats.banhoTosa.scheduled}</span>
                         </div>
-                        <div className="w-px h-6 bg-gray-100 mx-1"></div>
+                        <div className="w-px h-5 bg-slate-100 mx-1"></div>
                         <div className="flex flex-col items-center flex-1">
-                            <span>Concluídos</span>
-                            <span className="text-green-500 font-black">{stats.banhoTosa.completed}</span>
+                            <span>Concl.</span>
+                            <span className="text-emerald-600 font-black text-xs tabular-nums">{stats.banhoTosa.completed}</span>
                         </div>
                     </div>
                     {/* Progress Bar */}
                     <div className="w-full relative">
-                        <div className="w-full bg-gray-100/80 rounded-full h-1.5 overflow-hidden">
+                        <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
                             <div 
-                                className="bg-gradient-to-r from-green-400 to-green-500 h-full rounded-full transition-all duration-1000 ease-out"
+                                className="bg-gradient-to-r from-emerald-400 to-emerald-500 h-full rounded-full transition-all duration-1000 ease-out"
                                 style={{ width: `${stats.banhoTosa.total > 0 ? Math.round((stats.banhoTosa.completed / stats.banhoTosa.total) * 100) : 0}%` }}
                             />
                         </div>
-                        <span className="block mt-2 text-[9px] text-green-600 font-bold uppercase tracking-widest text-center">
+                        <span className="block mt-1.5 text-[10px] text-emerald-600 font-bold uppercase tracking-wider text-center tabular-nums">
                             {stats.banhoTosa.total > 0 ? Math.round((stats.banhoTosa.completed / stats.banhoTosa.total) * 100) : 0}% Concluído
                         </span>
                     </div>
-                </div>
+                </button>
 
                 {/* Pet Móvel */}
-                <div className="bg-white rounded-3xl p-5 shadow-sm border border-pink-100 flex flex-col items-center text-center relative overflow-hidden group">
-                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-200 to-orange-100"></div>
-                    <div className="w-12 h-12 bg-pink-50 rounded-2xl flex items-center justify-center mb-3 transition-transform group-hover:scale-110">
+                <button
+                    type="button"
+                    onClick={() => setActiveView('appointments')}
+                    className="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-pink-100/90 flex flex-col items-center text-center relative overflow-hidden group active:scale-[0.98] transition-all hover:border-pink-200"
+                >
+                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-300 to-orange-100"></div>
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 bg-pink-50 rounded-2xl flex items-center justify-center mb-2.5 transition-transform group-hover:scale-110">
                         <PetMovelIcon />
                     </div>
-                    <span className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1">Pet Móvel</span>
-                    <span className="text-5xl font-black text-pink-600 mb-3 drop-shadow-sm">{stats.petMovel.total}</span>
-                    <div className="w-full flex justify-between text-[10px] font-bold text-gray-500 mb-4">
+                    <span className="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-0.5">Pet Móvel</span>
+                    <span className="text-4xl sm:text-5xl font-black text-pink-600 mb-2.5 tabular-nums leading-none">{stats.petMovel.total}</span>
+                    <div className="w-full flex justify-between items-center text-[10px] font-semibold text-slate-500 mb-3">
                         <div className="flex flex-col items-center flex-1">
-                            <span>Agendados</span>
-                            <span className="text-pink-600 font-black">{stats.petMovel.scheduled}</span>
+                            <span>Agend.</span>
+                            <span className="text-pink-600 font-black text-xs tabular-nums">{stats.petMovel.scheduled}</span>
                         </div>
-                        <div className="w-px h-6 bg-gray-100 mx-1"></div>
+                        <div className="w-px h-5 bg-slate-100 mx-1"></div>
                         <div className="flex flex-col items-center flex-1">
-                            <span>Concluídos</span>
-                            <span className="text-green-500 font-black">{stats.petMovel.completed}</span>
+                            <span>Concl.</span>
+                            <span className="text-emerald-600 font-black text-xs tabular-nums">{stats.petMovel.completed}</span>
                         </div>
                     </div>
                     {/* Progress Bar */}
                     <div className="w-full relative">
-                        <div className="w-full bg-gray-100/80 rounded-full h-1.5 overflow-hidden">
+                        <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
                             <div 
-                                className="bg-gradient-to-r from-green-400 to-green-500 h-full rounded-full transition-all duration-1000 ease-out"
+                                className="bg-gradient-to-r from-emerald-400 to-emerald-500 h-full rounded-full transition-all duration-1000 ease-out"
                                 style={{ width: `${stats.petMovel.total > 0 ? Math.round((stats.petMovel.completed / stats.petMovel.total) * 100) : 0}%` }}
                             />
                         </div>
-                        <span className="block mt-2 text-[9px] text-green-600 font-bold uppercase tracking-widest text-center">
+                        <span className="block mt-1.5 text-[10px] text-emerald-600 font-bold uppercase tracking-wider text-center tabular-nums">
                             {stats.petMovel.total > 0 ? Math.round((stats.petMovel.completed / stats.petMovel.total) * 100) : 0}% Concluído
                         </span>
                     </div>
-                </div>
+                </button>
             </div>
 
             {/* Total Day Card */}
-            <div className="bg-pink-600 rounded-[2.5rem] p-5 shadow-xl shadow-pink-200 text-white relative overflow-hidden group border-4 border-white/20">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+            <div className="bg-gradient-to-br from-pink-600 to-rose-600 rounded-3xl p-4 sm:p-5 shadow-lg shadow-pink-500/20 text-white relative overflow-hidden group border border-white/20">
+                <div className="absolute top-0 right-0 w-28 h-28 bg-white/10 rounded-full -mr-14 -mt-14 transition-transform group-hover:scale-110"></div>
                 <div className="relative z-10 flex flex-col items-center">
-                    <span className="text-pink-100 text-sm font-bold uppercase tracking-widest mb-1">Total do Dia</span>
-                    <span className="text-5xl font-black mb-2">{totalStats.total}</span>
+                    <span className="text-pink-100 text-xs font-bold uppercase tracking-widest mb-1">Total do Dia</span>
+                    <span className="text-4xl sm:text-5xl font-black mb-2 tabular-nums leading-none">{totalStats.total}</span>
                     <div className="w-full grid grid-cols-2 gap-4 border-t border-white/20 pt-3 mt-1">
                         <div className="text-center">
-                            <span className="block text-pink-200 text-[10px] font-bold uppercase">Total Agendados</span>
-                            <span className="text-2xl font-bold">{totalStats.scheduled}</span>
+                            <span className="block text-pink-100 text-[10px] font-bold uppercase tracking-wider">Total Agendados</span>
+                            <span className="text-xl sm:text-2xl font-bold tabular-nums">{totalStats.scheduled}</span>
                         </div>
                         <div className="text-center border-l border-white/20">
-                            <span className="block text-pink-200 text-[10px] font-bold uppercase">Total Concluídos</span>
-                            <span className="text-2xl font-bold">{totalStats.completed}</span>
+                            <span className="block text-pink-100 text-[10px] font-bold uppercase tracking-wider">Total Concluídos</span>
+                            <span className="text-xl sm:text-2xl font-bold tabular-nums">{totalStats.completed}</span>
                         </div>
                     </div>
                 </div>
             </div>
 
             {/* Quick Actions */}
-            <div className="space-y-3">
-                <h3 className="text-gray-400 text-xs font-bold uppercase tracking-widest ml-1">Ações Rápidas</h3>
-                <div className="grid grid-cols-2 gap-3 items-start relative px-1">
+            <div className="space-y-2.5">
+                <h3 className="text-slate-500 text-xs font-bold uppercase tracking-widest px-1">Ações Rápidas</h3>
+                <div className="grid grid-cols-2 gap-3 items-stretch relative">
                     <div className="relative group">
                         <button 
+                            type="button"
                             onClick={() => setIsAgendaMenuOpen(!isAgendaMenuOpen)} 
-                            className={`flex w-full items-center gap-3 p-4 bg-white rounded-2xl border transition-all active:scale-95 text-left z-30 relative ${isAgendaMenuOpen ? 'border-pink-300 shadow-lg ring-4 ring-pink-50' : 'border-gray-100 shadow-sm hover:border-pink-200'}`}
+                            className={`flex w-full min-h-[64px] items-center gap-2.5 p-3.5 bg-white rounded-2xl border transition-all active:scale-[0.97] text-left z-30 relative ${isAgendaMenuOpen ? 'border-pink-300 shadow-lg ring-4 ring-pink-50' : 'border-slate-100 shadow-sm hover:border-pink-200'}`}
                         >
-                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 ${isAgendaMenuOpen ? 'bg-pink-600 text-white rotate-[360deg]' : 'bg-pink-100 text-pink-600'}`}>
+                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${isAgendaMenuOpen ? 'bg-pink-600 text-white' : 'bg-pink-50 text-pink-600'}`}>
                                 <CalendarIcon className="w-5 h-5" />
                             </div>
-                            <div className="flex flex-col flex-1">
-                                <span className="text-gray-800 font-bold text-sm">Agenda</span>
-                                <span className="text-gray-400 text-[10px] font-medium">{isAgendaMenuOpen ? 'Escolha o tipo' : 'Visualizar'}</span>
+                            <div className="flex flex-col flex-1 min-w-0">
+                                <span className="text-slate-800 font-bold text-sm truncate">Agenda</span>
+                                <span className="text-slate-400 text-[11px] font-medium truncate">{isAgendaMenuOpen ? 'Escolha o tipo' : 'Visualizar'}</span>
                             </div>
-                            <div className={`transition-transform duration-500 ${isAgendaMenuOpen ? 'rotate-180 text-pink-600' : 'text-gray-300'}`}>
+                            <div className={`shrink-0 transition-transform duration-300 ${isAgendaMenuOpen ? 'rotate-180 text-pink-600' : 'text-slate-300'}`}>
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" /></svg>
                             </div>
                         </button>
 
                         {/* Submenu Elegante com Animação Premium */}
-                        <div className={`absolute left-0 right-0 top-full mt-3 bg-white rounded-2xl border border-pink-100 shadow-2xl z-[100] overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] transform origin-top ${isAgendaMenuOpen ? 'opacity-100 scale-100 translate-y-0 visible' : 'opacity-0 scale-90 -translate-y-4 invisible pointer-events-none'}`}>
-                            <div className="p-2 space-y-1 bg-gradient-to-b from-white to-pink-50/30">
+                        <div className={`absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl border border-pink-100 shadow-2xl z-[100] overflow-hidden transition-all duration-300 transform origin-top ${isAgendaMenuOpen ? 'opacity-100 scale-100 translate-y-0 visible' : 'opacity-0 scale-95 -translate-y-2 invisible pointer-events-none'}`}>
+                            <div className="p-1.5 space-y-1 bg-gradient-to-b from-white to-pink-50/30">
                                 <button 
+                                    type="button"
                                     onClick={() => { setActiveView('petMovel'); setIsAgendaMenuOpen(false); onCloseMobileMenu?.(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                                    className="w-full flex items-center gap-3 p-3.5 rounded-xl hover:bg-white hover:shadow-md text-left transition-all group/item active:scale-[0.98] border border-transparent hover:border-pink-100"
+                                    className="w-full min-h-[44px] flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-white hover:shadow-sm text-left transition-all group/item active:scale-[0.98] border border-transparent hover:border-pink-100"
                                 >
-                                    <div className="w-9 h-9 bg-pink-100 text-pink-600 rounded-lg flex items-center justify-center group-hover/item:bg-pink-600 group-hover/item:text-white transition-all duration-300">
+                                    <div className="w-9 h-9 bg-pink-100 text-pink-600 rounded-lg flex items-center justify-center shrink-0">
                                         <BathTosaIcon className="w-4 h-4" />
                                     </div>
-                                    <div className="flex flex-col">
-                                        <span className="text-sm font-bold text-gray-800">Banho & Tosa</span>
-                                        <span className="text-[10px] text-gray-400">Agenda Geral</span>
+                                    <div className="flex flex-col min-w-0">
+                                        <span className="text-sm font-bold text-slate-800 truncate">Banho & Tosa</span>
+                                        <span className="text-[10px] text-slate-400 truncate">Agenda Fixa</span>
                                     </div>
                                 </button>
                                 <button 
+                                    type="button"
                                     onClick={() => { setActiveView('appointments'); setIsAgendaMenuOpen(false); onCloseMobileMenu?.(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                                    className="w-full flex items-center gap-3 p-3.5 rounded-xl hover:bg-white hover:shadow-md text-left transition-all group/item active:scale-[0.98] border border-transparent hover:border-pink-100"
+                                    className="w-full min-h-[44px] flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-white hover:shadow-sm text-left transition-all group/item active:scale-[0.98] border border-transparent hover:border-pink-100"
                                 >
-                                    <div className="w-9 h-9 bg-orange-100 text-orange-600 rounded-lg flex items-center justify-center group-hover/item:bg-orange-600 group-hover/item:text-white transition-all duration-300">
+                                    <div className="w-9 h-9 bg-orange-100 text-orange-600 rounded-lg flex items-center justify-center shrink-0">
                                         <PetMovelIcon className="w-4 h-4" />
                                     </div>
-                                    <div className="flex flex-col">
-                                        <span className="text-sm font-bold text-gray-800">Pet Móvel</span>
-                                        <span className="text-[10px] text-gray-400">Serviço à Domicílio</span>
+                                    <div className="flex flex-col min-w-0">
+                                        <span className="text-sm font-bold text-slate-800 truncate">Pet Móvel</span>
+                                        <span className="text-[10px] text-slate-400 truncate">Condomínios</span>
                                     </div>
                                 </button>
                             </div>
@@ -19851,31 +19896,31 @@ const ResumoView: React.FC<{
                     </div>
                     {/* Clique fora para fechar */}
                     {isAgendaMenuOpen && <div className="fixed inset-0 z-20 backdrop-blur-[1px] bg-black/5" onClick={() => setIsAgendaMenuOpen(false)} />}
-                    <button onClick={() => setActiveView('insights')} className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-100 shadow-sm active:scale-95 transition-all text-left">
-                        <div className="w-10 h-10 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center">
+                    <button type="button" onClick={() => setActiveView('insights')} className="flex min-h-[64px] items-center gap-2.5 p-3.5 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-pink-200 active:scale-[0.97] transition-all text-left">
+                        <div className="w-10 h-10 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center shrink-0">
                             <SparklesIcon className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                            <span className="text-gray-800 font-bold text-sm">Insights IA</span>
-                            <span className="text-gray-400 text-[10px] font-medium">Relatórios</span>
+                        <div className="flex flex-col min-w-0">
+                            <span className="text-slate-800 font-bold text-sm truncate">Insights IA</span>
+                            <span className="text-slate-400 text-[11px] font-medium truncate">Relatórios</span>
                         </div>
                     </button>
-                    <button onClick={() => onAddNewPet?.()} className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-100 shadow-sm active:scale-95 transition-all text-left">
-                        <div className="w-10 h-10 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center">
+                    <button type="button" onClick={() => onAddNewPet?.()} className="flex min-h-[64px] items-center gap-2.5 p-3.5 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-pink-200 active:scale-[0.97] transition-all text-left">
+                        <div className="w-10 h-10 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center shrink-0">
                             <PlusOutlineIcon className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                            <span className="text-gray-800 font-bold text-sm">Novo Pet</span>
-                            <span className="text-gray-400 text-[10px] font-medium">Agendar</span>
+                        <div className="flex flex-col min-w-0">
+                            <span className="text-slate-800 font-bold text-sm truncate">Novo Pet</span>
+                            <span className="text-slate-400 text-[11px] font-medium truncate">Agendar</span>
                         </div>
                     </button>
-                    <button onClick={() => setActiveView('monthlyClients')} className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-100 shadow-sm active:scale-95 transition-all text-left">
-                        <div className="w-10 h-10 bg-green-50 text-green-600 rounded-xl flex items-center justify-center">
-                            <UserIcon className="w-5 h-5 text-green-600" />
+                    <button type="button" onClick={() => setActiveView('monthlyClients')} className="flex min-h-[64px] items-center gap-2.5 p-3.5 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-pink-200 active:scale-[0.97] transition-all text-left">
+                        <div className="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
+                            <UserIcon />
                         </div>
-                        <div className="flex flex-col">
-                            <span className="text-gray-800 font-bold text-sm">Mensalistas</span>
-                            <span className="text-gray-400 text-[10px] font-medium">Gerenciar</span>
+                        <div className="flex flex-col min-w-0">
+                            <span className="text-slate-800 font-bold text-sm truncate">Mensalistas</span>
+                            <span className="text-slate-400 text-[11px] font-medium truncate">Gerenciar</span>
                         </div>
                     </button>
                 </div>
@@ -19883,9 +19928,14 @@ const ResumoView: React.FC<{
 
             {/* Daily Appointments List */}
             {allTodayAppointments.length > 0 && (
-                <div className="space-y-4">
-                    <h3 className="text-gray-400 text-xs font-bold uppercase tracking-widest ml-1">Agendamentos de Hoje</h3>
-                    <div className="flex md:flex-col md:space-y-3 md:space-x-0 space-x-3 md:max-h-[460px] md:overflow-y-auto overflow-x-auto pr-1 pb-4 custom-scrollbar snap-x snap-mandatory md:snap-none">
+                <div className="space-y-3">
+                    <div className="flex items-center justify-between px-1">
+                        <h3 className="text-slate-500 text-xs font-bold uppercase tracking-widest">Agendamentos de Hoje</h3>
+                        <span className="text-[11px] font-bold text-pink-600 bg-pink-50 px-2 py-0.5 rounded-full border border-pink-100 tabular-nums">
+                            {allTodayAppointments.length}
+                        </span>
+                    </div>
+                    <div className="flex md:flex-col md:space-y-3 md:space-x-0 space-x-3 md:max-h-[460px] md:overflow-y-auto overflow-x-auto pb-2 custom-scrollbar snap-x snap-mandatory md:snap-none">
                         {allTodayAppointments.map(app => {
                             const isDone = (app.status || '').toUpperCase() === 'CONCLUÍDO' || (app.status || '').toUpperCase() === 'CONCLUIDO';
                             const formatPetName = (name: string) =>
@@ -19896,31 +19946,31 @@ const ResumoView: React.FC<{
                                     .replace(/\b\w/g, c => c.toUpperCase());
                             
                             return (
-                                <div key={app.id} className={`flex items-center gap-4 p-4 bg-white rounded-2xl border shadow-sm hover:shadow-md transition-all active:scale-[0.98] snap-start shrink-0 min-w-[85vw] md:min-w-0 ${isDone ? 'opacity-70 border-gray-100 shadow-none' : 'border-pink-50 shadow-pink-100/50'}`}>
-                                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center overflow-hidden border shadow-inner relative ${isDone ? 'bg-gray-50 border-gray-200' : 'bg-pink-50 border-pink-100'}`}>
+                                <div key={app.id} className={`flex items-center gap-3.5 p-3.5 bg-white rounded-2xl border shadow-sm hover:shadow-md transition-all snap-start shrink-0 min-w-[78vw] sm:min-w-[320px] md:min-w-0 ${isDone ? 'opacity-75 border-slate-100 shadow-none' : 'border-pink-100/70 shadow-pink-100/40'}`}>
+                                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center overflow-hidden border shadow-inner relative shrink-0 ${isDone ? 'bg-slate-50 border-slate-200' : 'bg-pink-50 border-pink-100'}`}>
                                         {app.pet_photo_url ? (
                                             <SafeImage src={app.pet_photo_url} alt={app.pet_name} className={`w-full h-full object-cover transition-all ${isDone ? 'grayscale-[0.5]' : ''}`} />
                                         ) : (
-                                            <span className={`text-2xl ${isDone ? '' : 'animate-bounce'}`}>🐶</span>
+                                            <span className="text-2xl">🐶</span>
                                         )}
                                         {isDone && (
-                                            <div className="absolute inset-0 bg-green-500/10 flex items-center justify-center">
+                                            <div className="absolute inset-0 bg-emerald-500/15 flex items-center justify-center">
                                                 <div className="bg-white rounded-full p-0.5 shadow-sm">
-                                                    <svg className="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
+                                                    <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
                                                 </div>
                                             </div>
                                         )}
                                     </div>
-                                    <div className="flex-1 flex flex-col">
-                                        <div className="flex items-center justify-between">
-                                            <span className={`font-black text-lg tracking-tight ${isDone ? 'text-gray-500' : 'text-gray-800'}`} style={{ fontFamily: '"Inter", sans-serif' }}>{formatPetName(app.pet_name)}</span>
-                                            <span className={`font-black text-sm px-2 py-0.5 rounded-lg border ${isDone ? 'bg-gray-100 text-gray-400 border-gray-100' : 'bg-pink-50 text-pink-600 border-pink-100'}`}>
+                                    <div className="flex-1 min-w-0 flex flex-col">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className={`font-bold text-base tracking-tight truncate ${isDone ? 'text-slate-500' : 'text-slate-800'}`}>{formatPetName(app.pet_name)}</span>
+                                            <span className={`font-bold text-xs px-2 py-0.5 rounded-lg border shrink-0 tabular-nums ${isDone ? 'bg-slate-100 text-slate-500 border-slate-200' : 'bg-pink-50 text-pink-600 border-pink-100'}`}>
                                                 {new Date(app.appointment_time).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                                             </span>
                                         </div>
-                                        <div className="flex items-center justify-between mt-1">
-                                            <span className="text-gray-400 text-[9px] font-bold uppercase tracking-widest whitespace-nowrap flex-1">{app.service}</span>
-                                            <span className={`text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md shadow-sm whitespace-nowrap shrink-0 ${isDone ? 'bg-gray-50 text-gray-400 border border-gray-200' : (app.table === 'agendamento_banhotosa' ? 'bg-indigo-50 text-indigo-600 border border-indigo-100' : 'bg-orange-50 text-orange-600 border border-orange-100')}`}>
+                                        <div className="flex items-center justify-between gap-2 mt-1">
+                                            <span className="text-slate-400 text-[11px] font-semibold truncate">{app.service}</span>
+                                            <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md whitespace-nowrap shrink-0 ${isDone ? 'bg-slate-50 text-slate-400 border border-slate-200' : (app.table === 'agendamento_banhotosa' ? 'bg-indigo-50 text-indigo-600 border border-indigo-100' : 'bg-orange-50 text-orange-600 border border-orange-100')}`}>
                                                 {app.table === 'agendamento_banhotosa' ? 'Banho & Tosa' : 'Pet Móvel'}
                                             </span>
                                         </div>
@@ -19933,14 +19983,13 @@ const ResumoView: React.FC<{
             )}
 
             {/* Insights IA Snippet */}
-            <div className="bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-100/50 rounded-3xl p-4 flex flex-col sm:flex-row items-center sm:items-start gap-4 shadow-sm mt-6 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-white/40 rounded-full -mr-16 -mt-16 blur-2xl"></div>
-                <div className="w-12 h-12 bg-white rounded-2xl shadow-sm text-purple-600 flex items-center justify-center shrink-0 relative z-10 group-hover:scale-110 transition-transform duration-500">
-                    <SparklesIcon className="w-6 h-6 animate-[pulse_2s_ease-in-out_infinite]" />
+            <div className="bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-100/70 rounded-3xl p-4 flex items-center gap-3.5 shadow-sm relative overflow-hidden">
+                <div className="w-11 h-11 bg-white rounded-2xl shadow-sm text-purple-600 flex items-center justify-center shrink-0">
+                    <SparklesIcon className="w-5 h-5" />
                 </div>
-                <div className="flex flex-col text-center sm:text-left relative z-10 flex-1">
-                    <span className="text-xs font-bold text-purple-900 uppercase tracking-widest mb-1 opacity-70">Insights IA</span>
-                    <p className="text-purple-800 text-sm font-medium leading-relaxed">
+                <div className="flex flex-col min-w-0 flex-1">
+                    <span className="text-[10px] font-bold text-purple-900 uppercase tracking-widest opacity-70">Insights IA</span>
+                    <p className="text-purple-800 text-xs sm:text-sm font-medium leading-snug">
                         "O movimento de hoje está 15% acima da média das terças-feiras."
                     </p>
                 </div>
@@ -21028,12 +21077,37 @@ const AdminDashboard: React.FC<{
         setActiveView('closeDay');
     };
 
+    const activeViewLabel = useMemo(() => {
+        const labels: Record<string, string> = {
+            resumo: 'Resumo do Dia',
+            appointments: 'Pet Móvel',
+            petMovel: 'Banho & Tosa',
+            daycare: 'Creche Pet',
+            hotel: 'Hotel Pet',
+            clients: 'Clientes',
+            monthlyClients: 'Mensalistas',
+            addMonthlyClient: 'Novo Mensalista',
+            dashboard: 'Estatísticas',
+            closeDay: 'Bloquear Dias',
+            insights: 'Insights IA',
+            fiscalNotes: 'Notas Fiscais',
+            storeAdmin: "Sandy's Store",
+            financial: 'Financeiro',
+            feedbacks: 'Avaliações',
+            album: 'Álbum de Fotos',
+            loyalty: 'Fidelidade',
+            atendimento: 'Atendimento',
+        };
+        return labels[activeView] || 'Painel';
+    }, [activeView]);
+
     const renderActiveView = () => {
         switch (activeView) {
             case 'resumo': return <ResumoView appointments={appointments} setActiveView={setActiveView} onDataChanged={handleDataChanged} onAddNewPet={handleOpenAddModal} onCloseMobileMenu={closeMobileMenu} monthlyClients={monthlyClients} />;
             case 'appointments': return <AppointmentsView 
                 key={dataKey} 
                 refreshKey={dataKey} 
+                onBack={() => setActiveView('resumo')}
                 onAddObservation={onAddObservation} 
                 appointments={appointments} 
                 setAppointments={setAppointments} 
@@ -21058,6 +21132,7 @@ const AdminDashboard: React.FC<{
             case 'petMovel': return <PetMovelView 
                 key={dataKey} 
                 refreshKey={dataKey} 
+                onBack={() => setActiveView('resumo')}
                 onAddObservation={onAddObservation} 
                 appointments={appointments} 
                 setAppointments={setAppointments} 
@@ -21079,11 +21154,12 @@ const AdminDashboard: React.FC<{
                 onExportCsv={exportAllCsv} isExporting={exporting}
                 onMigrate={handleOpenMigrateModal}
             />;
-            case 'daycare': return <DaycareView key={dataKey} refreshKey={dataKey} onFiscalNote={handleEmitNFe} emittingNFeId={emittingNFeId} fiscalNotesMap={fiscalNotesMap} onNavigate={setActiveView} />;
-            case 'hotel': return <HotelView key={dataKey} refreshKey={dataKey} setShowHotelStatistics={setShowHotelStatistics} />;
-            case 'clients': return <ClientsView key={dataKey} refreshKey={dataKey} />;
+            case 'daycare': return <DaycareView key={dataKey} refreshKey={dataKey} onBack={() => setActiveView('resumo')} onFiscalNote={handleEmitNFe} emittingNFeId={emittingNFeId} fiscalNotesMap={fiscalNotesMap} onNavigate={setActiveView} />;
+            case 'hotel': return <HotelView key={dataKey} refreshKey={dataKey} onBack={() => setActiveView('resumo')} setShowHotelStatistics={setShowHotelStatistics} />;
+            case 'clients': return <ClientsView key={dataKey} refreshKey={dataKey} onBack={() => setActiveView('resumo')} />;
             case 'monthlyClients': return <MonthlyClientsView 
                 key={dataKey}
+                onBack={() => setActiveView('resumo')}
                 onAddClient={handleAddMonthlyClient} 
                 onDataChanged={handleDataChanged} 
                 onOpenDashboard={() => handleOpenDashboard('monthlyClients')} 
@@ -21099,13 +21175,14 @@ const AdminDashboard: React.FC<{
             case 'storeAdmin': return <StoreAdminView onBack={() => setActiveView('resumo')} />;
             case 'financial': return <FinancialDashboardProtected onBack={() => setActiveView('resumo')} />;
 
-            case 'feedbacks': return <FeedbacksView key={dataKey} adminTheme={adminTheme} />;
-            case 'album': return <AlbumManagementView />;
+            case 'feedbacks': return <FeedbacksView key={dataKey} adminTheme={adminTheme} onBack={() => setActiveView('resumo')} />;
+            case 'album': return <AlbumManagementView onBack={() => setActiveView('resumo')} />;
             case 'loyalty': return <LoyaltyDashboardView onBack={() => setActiveView('resumo')} />;
             case 'atendimento': return <AtendimentoView onBack={() => setActiveView('resumo')} appointments={appointments} monthlyClients={monthlyClients} />;
             default: return <AppointmentsView 
                 key={dataKey} 
                 refreshKey={dataKey} 
+                onBack={() => setActiveView('resumo')}
                 onAddObservation={onAddObservation} 
                 appointments={appointments} 
                 setAppointments={setAppointments} 
@@ -21139,7 +21216,7 @@ const AdminDashboard: React.FC<{
                     active={activeView === item.id}
                     icon={item.icon}
                     label={item.label}
-                    onClick={() => { setActiveView(item.id); closeMobileMenu(); }}
+                    onClick={() => { setActiveView(item.id); closeMobileMenu(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                     size={size}
                 />
             ))}
@@ -21148,18 +21225,31 @@ const AdminDashboard: React.FC<{
 
     return (
         <div className={`min-h-screen admin-dashboard-container admin-bg-primary-override ${adminTheme === 'dark' ? 'dark bg-slate-900 text-slate-100' : 'bg-gradient-to-br from-gray-50 via-pink-50/20 to-gray-100'}`} data-theme={adminTheme}>
-            <header className="bg-white border-b-2 border-pink-100 shadow-lg fixed top-0 left-0 right-0 z-50 backdrop-blur-sm bg-white/95 admin-bg-card-override admin-border-override">
-                <div className="w-full px-2">
-                    <div className="flex justify-between items-center h-16 md:h-20">
-                        <div className="flex items-center gap-4">
-                            <SafeImage src="https://i.imgur.com/M3Gt3OA.png" alt="Logo" className="h-12 w-12 drop-shadow-md" loading="eager" />
-                            <div>
-                                <div className="font-brand text-pink-800 leading-none whitespace-nowrap text-[clamp(1.25rem,7vw,2.25rem)] hidden md:block admin-text-primary-override">{adminTitle}</div>
+            <header className="bg-white/95 border-b border-pink-100/90 shadow-sm fixed top-0 left-0 right-0 z-50 backdrop-blur-md admin-bg-card-override admin-border-override">
+                <div className="w-full px-3 sm:px-4">
+                    <div className="flex justify-between items-center h-16 md:h-20 gap-2">
+                        {/* Left: Logo + Brand & Context */}
+                        <button
+                            type="button"
+                            onClick={() => { setActiveView('resumo'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                            className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1 md:flex-none text-left active:scale-[0.98] transition-transform"
+                        >
+                            <SafeImage src="https://i.imgur.com/M3Gt3OA.png" alt="Logo" className="h-10 w-10 md:h-12 md:w-12 shrink-0 drop-shadow-sm" loading="eager" />
+                            <div className="hidden md:block">
+                                <div className="font-brand text-pink-800 leading-none whitespace-nowrap text-[clamp(1.25rem,7vw,2.25rem)] admin-text-primary-override">{adminTitle}</div>
                             </div>
-                            <div className="flex-1 flex items-center justify-end pr-6 md:hidden min-w-0">
-                                <div className="font-brand text-pink-800 leading-none whitespace-nowrap truncate text-[clamp(0.875rem,5vw,1.25rem)] admin-text-primary-override">{adminTitle}</div>
+                            <div className="md:hidden min-w-0 flex flex-col justify-center">
+                                <span className="font-brand text-pink-800 leading-none whitespace-nowrap truncate text-xl admin-text-primary-override">
+                                    {adminTitle || "Sandy's Pet"}
+                                </span>
+                                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-pink-600/80 truncate mt-0.5">
+                                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isScheduleOpen ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+                                    <span className="truncate">{activeViewLabel}</span>
+                                </span>
                             </div>
-                        </div>
+                        </button>
+
+                        {/* Desktop Right Actions */}
                         <div className="hidden md:flex items-center gap-3">
                             <button
                                 onClick={() => setIsPriceManagementOpen(true)}
@@ -21196,12 +21286,15 @@ const AdminDashboard: React.FC<{
                                 <LogoutIcon /> Sair
                             </button>
                         </div>
-                        <div className="md:hidden flex items-center gap-3">
+
+                        {/* Mobile Right Controls (44x44 unified touch targets) */}
+                        <div className="md:hidden flex items-center gap-1.5 shrink-0">
                             <NotificationBell onViewFeedbacks={() => setActiveView('feedbacks')} />
                             <button
                                 onClick={toggleTheme}
-                                className="p-3 min-w-[44px] min-h-[44px] rounded-xl text-gray-600 dark:text-slate-300 hover:bg-pink-50 dark:hover:bg-slate-800 flex items-center justify-center"
+                                className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl bg-slate-50/80 border border-slate-200/70 text-gray-600 dark:text-slate-300 hover:bg-pink-50 dark:hover:bg-slate-800 flex items-center justify-center active:scale-95 transition-all"
                                 title={adminTheme === 'dark' ? 'Ativar Modo Claro' : 'Ativar Modo Escuro'}
+                                aria-label={adminTheme === 'dark' ? 'Ativar Modo Claro' : 'Ativar Modo Escuro'}
                             >
                                 {adminTheme === 'dark' ? (
                                     <span className="text-lg leading-none">☀️</span>
@@ -21209,11 +21302,14 @@ const AdminDashboard: React.FC<{
                                     <span className="text-lg leading-none">🌙</span>
                                 )}
                             </button>
-                            {!showMobileMenu && (
-                                <button onClick={openMobileMenu} className="p-3 min-w-[44px] min-h-[44px] rounded-xl text-gray-500 hover:bg-pink-50 hover:text-pink-600 transition-colors flex items-center justify-center" aria-label="Menu">
-                                    <MenuIcon />
-                                </button>
-                            )}
+                            <button
+                                onClick={showMobileMenu ? closeMobileMenu : openMobileMenu}
+                                className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl bg-pink-50 border border-pink-100 text-pink-700 hover:bg-pink-100 transition-all flex items-center justify-center active:scale-95"
+                                aria-label="Menu"
+                                aria-expanded={showMobileMenu}
+                            >
+                                <MenuIcon />
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -21221,110 +21317,117 @@ const AdminDashboard: React.FC<{
 
             {isDrawerVisible && (
                 <div
-                    className={`fixed inset-0 z-[9998] md:hidden bg-slate-900/40 backdrop-blur-sm transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isDrawerOpen ? 'opacity-100' : 'opacity-0'}`}
+                    className={`fixed inset-0 z-[9998] md:hidden bg-slate-900/45 backdrop-blur-sm transition-opacity duration-300 ease-out ${isDrawerOpen ? 'opacity-100' : 'opacity-0'}`}
                     onClick={closeMobileMenu}
                 ></div>
             )}
 
             {isDrawerVisible && (
-                <div className={`fixed left-0 top-0 h-full w-[75vw] max-w-[20rem] bg-white shadow-[20px_0_40px_rgba(0,0,0,0.1)] z-[9999] md:hidden p-4 rounded-r-3xl transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] border-r border-pink-100 ${isDrawerOpen ? 'translate-x-0' : '-translate-x-full'} flex flex-col overflow-y-hidden admin-bg-card-override admin-border-override`}>
-                    <div className={`flex items-center justify-between mb-4 transition-all duration-500 delay-100 ease-[cubic-bezier(0.16,1,0.3,1)] ${isDrawerOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
-                        <h3 className="text-xl font-bold text-pink-600" style={{ fontFamily: 'Lobster Two, cursive' }}>Menu</h3>
-                        <button onClick={closeMobileMenu} className="p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Fechar menu">
-                            <CloseIcon className="w-5 h-5 text-gray-600" />
-                        </button>
-                    </div>
-                    <div className={`flex-1 overflow-y-auto overflow-x-hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none'] transition-all duration-500 delay-150 ease-[cubic-bezier(0.16,1,0.3,1)] ${isDrawerOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
-                        <NavMenu size="compact" />
-                        
-                        <div className="mt-6 space-y-2 pt-4 border-t border-pink-100/50">
-                            <div className="px-4 pb-2">
-                                <h3 className="text-xl font-bold text-pink-600" style={{ fontFamily: 'Lobster Two, cursive' }}>Ajustes</h3>
-                            </div>
-                            <button
-                                onClick={() => { setActiveView('storeAdmin'); closeMobileMenu(); }}
-                                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-colors ${activeView === 'storeAdmin' ? 'bg-pink-100 text-pink-700' : 'text-gray-600 hover:bg-gray-50'}`}
-                            >
-                                <SafeImage src="https://cdn-icons-png.flaticon.com/512/1557/1557110.png" alt="Loja" className="w-6 h-6 object-contain" />
-                                Loja
-                            </button>
-                            <button
-                                onClick={() => { setActiveView('financial'); closeMobileMenu(); }}
-                                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-colors ${activeView === 'financial' ? 'bg-pink-100 text-pink-700' : 'text-gray-600 hover:bg-gray-50'}`}
-                            >
-                                <SafeImage src="https://cdn-icons-png.flaticon.com/512/5501/5501360.png" alt="Financeiro" className="w-6 h-6 object-contain" />
-                                Financeiro
-                            </button>
-                            <button
-                                onClick={() => { setActiveView('fiscalNotes'); closeMobileMenu(); }}
-                                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-colors ${activeView === 'fiscalNotes' ? 'bg-pink-100 text-pink-700' : 'text-gray-600 hover:bg-gray-50'}`}
-                            >
-                                <SafeImage src="https://cdn-icons-png.flaticon.com/512/1052/1052856.png" alt="Notas Fiscais" className="w-6 h-6 object-contain" />
-                                Notas Fiscais
-                            </button>
-                            <button
-                                onClick={() => { setActiveView('insights'); closeMobileMenu(); }}
-                                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-colors ${activeView === 'insights' ? 'bg-pink-100 text-pink-700' : 'text-gray-600 hover:bg-gray-50'}`}
-                            >
-                                <SafeImage src="https://cdn-icons-png.flaticon.com/512/16921/16921758.png" alt="Insights" className="w-6 h-6 object-contain" />
-                                Insights IA
-                            </button>
-                            <button
-                                onClick={() => { setActiveView('feedbacks'); closeMobileMenu(); }}
-                                className={`w-full flex items-center gap-3 px-4 py-2 rounded-xl text-base font-medium transition-colors ${activeView === 'feedbacks' ? 'bg-pink-100 text-pink-700' : 'text-gray-600 hover:bg-gray-50'}`}
-                            >
-                                <SafeImage src="https://cdn-icons-png.flaticon.com/512/9715/9715468.png" alt="Avaliações" className="w-6 h-6 object-contain" />
-                                Avaliações
-                            </button>
-                            <button
-                                onClick={() => { setActiveView('album'); closeMobileMenu(); }}
-                                className={`w-full flex items-center gap-3 px-4 py-2 rounded-xl text-base font-medium transition-colors ${activeView === 'album' ? 'bg-pink-100 text-pink-700' : 'text-gray-600 hover:bg-gray-50'}`}
-                            >
-                                <SafeImage src="https://cdn-icons-png.flaticon.com/512/1829/1829646.png" alt="Álbum" className="w-6 h-6 object-contain" />
-                                Álbum de Fotos
-                            </button>
-                            <button
-                                onClick={() => { setActiveView('loyalty'); closeMobileMenu(); }}
-                                className={`w-full flex items-center gap-3 px-4 py-2 rounded-xl text-base font-medium transition-colors ${activeView === 'loyalty' ? 'bg-pink-100 text-pink-700' : 'text-gray-600 hover:bg-gray-50'}`}
-                            >
-                                <SafeImage src="https://cdn-icons-png.flaticon.com/512/6021/6021962.png" alt="Fidelidade" className="w-6 h-6 object-contain" />
-                                Fidelidade
-                            </button>
-                            <button
-                                onClick={() => { setActiveView('atendimento'); closeMobileMenu(); }}
-                                className={`w-full flex items-center gap-3 px-4 py-2 rounded-xl text-base font-medium transition-colors ${activeView === 'atendimento' ? 'bg-pink-100 text-pink-700' : 'text-gray-600 hover:bg-gray-50'}`}
-                            >
-                                <SafeImage src="https://cdn-icons-png.flaticon.com/512/3652/3652191.png" alt="Atendimento" className="w-6 h-6 object-contain" />
-                                Atendimento
-                            </button>
-                            <button
-                                onClick={() => { setIsPriceManagementOpen(true); closeMobileMenu(); }}
-                                className="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-base font-medium transition-colors text-pink-700 hover:bg-gray-50"
-                            >
-                                <SafeImage src="https://cdn-icons-png.flaticon.com/512/8070/8070505.png" alt="Preços" className="w-6 h-6 object-contain" />
-                                Definir Preços
-                            </button>
-                            <button
-                                onClick={() => { setIsScheduleOpen(!isScheduleOpen); closeMobileMenu(); }}
-                                className={`w-full flex items-center gap-3 px-4 py-2 rounded-xl text-base font-medium transition-colors ${isScheduleOpen
-                                    ? 'text-green-700 hover:bg-green-50'
-                                    : 'text-red-700 hover:bg-red-50'
-                                    }`}
-                            >
-                                <SafeImage src="https://cdn-icons-png.flaticon.com/512/6360/6360303.png" alt="Agenda" className="w-6 h-6 object-contain" />
-                                {isScheduleOpen ? 'Fechar Agenda' : 'Abrir Agenda'}
-                            </button>
-                            <div className="pt-4 mt-14 border-t border-gray-100">
-                                <button onClick={() => { onLogout(); closeMobileMenu(); }} className="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-base font-medium text-gray-600 hover:text-gray-900 transition-colors hover:bg-gray-50">
-                                    <SafeImage src="https://cdn-icons-png.flaticon.com/512/15604/15604119.png" alt="Sair" className="h-6 w-6 object-contain inline-block" /> Sair
-                                </button>
+                <aside className={`fixed left-0 top-0 h-[100dvh] w-[82vw] max-w-[330px] bg-white shadow-[20px_0_50px_rgba(15,23,42,0.16)] z-[9999] md:hidden rounded-r-3xl transform transition-transform duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] border-r border-pink-100 ${isDrawerOpen ? 'translate-x-0' : '-translate-x-full'} flex flex-col overflow-hidden admin-bg-card-override admin-border-override`}>
+                    {/* Sticky Drawer Header */}
+                    <div className="px-4 pt-4 pb-3 border-b border-pink-100/80 flex items-center justify-between gap-3 shrink-0 bg-gradient-to-r from-pink-50/70 to-white admin-bg-card-override admin-border-override">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                            <SafeImage src="https://i.imgur.com/M3Gt3OA.png" alt="Logo" className="h-9 w-9 shrink-0" loading="eager" />
+                            <div className="min-w-0">
+                                <h3 className="text-lg font-bold text-pink-600 leading-none truncate" style={{ fontFamily: 'Lobster Two, cursive' }}>
+                                    Sandy's Pet Admin
+                                </h3>
+                                <span className={`inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider mt-1 ${isScheduleOpen ? 'text-emerald-600' : 'text-rose-600'}`}>
+                                    <span className={`w-1.5 h-1.5 rounded-full ${isScheduleOpen ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`} />
+                                    {isScheduleOpen ? 'Agenda Aberta' : 'Agenda Fechada'}
+                                </span>
                             </div>
                         </div>
+                        <button
+                            onClick={closeMobileMenu}
+                            className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl bg-white border border-pink-100 text-slate-600 hover:bg-pink-50 hover:text-pink-600 transition-all flex items-center justify-center active:scale-95 shrink-0 shadow-xs"
+                            aria-label="Fechar menu"
+                        >
+                            <CloseIcon />
+                        </button>
                     </div>
-                </div>
+
+                    {/* Scrollable Body */}
+                    <div className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-3 space-y-5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
+                        <div>
+                            <p className="px-3.5 pb-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
+                                Operação
+                            </p>
+                            <NavMenu size="compact" />
+                        </div>
+
+                        <div className="pt-3 border-t border-pink-100/60 space-y-1">
+                            <p className="px-3.5 pb-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
+                                Ajustes & Gestão
+                            </p>
+                            {[
+                                { id: 'storeAdmin', label: 'Loja', icon: 'https://cdn-icons-png.flaticon.com/512/1557/1557110.png', alt: 'Loja' },
+                                { id: 'financial', label: 'Financeiro', icon: 'https://cdn-icons-png.flaticon.com/512/5501/5501360.png', alt: 'Financeiro' },
+                                { id: 'fiscalNotes', label: 'Notas Fiscais', icon: 'https://cdn-icons-png.flaticon.com/512/1052/1052856.png', alt: 'Notas Fiscais' },
+                                { id: 'insights', label: 'Insights IA', icon: 'https://cdn-icons-png.flaticon.com/512/16921/16921758.png', alt: 'Insights' },
+                                { id: 'feedbacks', label: 'Avaliações', icon: 'https://cdn-icons-png.flaticon.com/512/9715/9715468.png', alt: 'Avaliações' },
+                                { id: 'album', label: 'Álbum de Fotos', icon: 'https://cdn-icons-png.flaticon.com/512/1829/1829646.png', alt: 'Álbum' },
+                                { id: 'loyalty', label: 'Fidelidade', icon: 'https://cdn-icons-png.flaticon.com/512/6021/6021962.png', alt: 'Fidelidade' },
+                                { id: 'atendimento', label: 'Atendimento', icon: 'https://cdn-icons-png.flaticon.com/512/3652/3652191.png', alt: 'Atendimento' },
+                            ].map(item => (
+                                <button
+                                    key={item.id}
+                                    type="button"
+                                    onClick={() => { setActiveView(item.id); closeMobileMenu(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                                    className={`w-full min-h-[44px] flex items-center gap-3.5 px-3.5 py-2 rounded-2xl text-sm transition-all active:scale-[0.98] border ${
+                                        activeView === item.id
+                                            ? 'bg-pink-50/90 text-pink-700 font-bold border-pink-200/70 shadow-xs'
+                                            : 'text-slate-600 hover:bg-pink-50/40 hover:text-slate-900 font-semibold border-transparent'
+                                    }`}
+                                >
+                                    <SafeImage src={item.icon} alt={item.alt} className="w-6 h-6 object-contain shrink-0" />
+                                    <span className="truncate">{item.label}</span>
+                                </button>
+                            ))}
+                        </div>
+
+                        <div className="pt-3 border-t border-pink-100/60 space-y-2">
+                            <p className="px-3.5 pb-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
+                                Controles Rápidos
+                            </p>
+                            <button
+                                type="button"
+                                onClick={() => { setIsPriceManagementOpen(true); closeMobileMenu(); }}
+                                className="w-full min-h-[44px] flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all active:scale-[0.98] text-pink-700 bg-pink-50/60 border border-pink-100 hover:bg-pink-100/60"
+                            >
+                                <SafeImage src="https://cdn-icons-png.flaticon.com/512/8070/8070505.png" alt="Preços" className="w-6 h-6 object-contain shrink-0" />
+                                <span>Definir Preços</span>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => { setIsScheduleOpen(!isScheduleOpen); closeMobileMenu(); }}
+                                className={`w-full min-h-[44px] flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all active:scale-[0.98] border ${
+                                    isScheduleOpen
+                                        ? 'text-emerald-700 bg-emerald-50/70 border-emerald-200/70 hover:bg-emerald-100/60'
+                                        : 'text-rose-700 bg-rose-50/70 border-rose-200/70 hover:bg-rose-100/60'
+                                }`}
+                            >
+                                <SafeImage src="https://cdn-icons-png.flaticon.com/512/6360/6360303.png" alt="Agenda" className="w-6 h-6 object-contain shrink-0" />
+                                <span>{isScheduleOpen ? 'Fechar Agenda' : 'Abrir Agenda'}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Sticky Drawer Footer */}
+                    <div className="p-3 border-t border-pink-100/80 shrink-0 bg-slate-50/60 admin-bg-secondary-override admin-border-override">
+                        <button
+                            type="button"
+                            onClick={() => { onLogout(); closeMobileMenu(); }}
+                            className="w-full min-h-[44px] flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-2xl text-sm font-bold text-rose-600 bg-white border border-rose-100 hover:bg-rose-50 transition-all active:scale-[0.98] shadow-xs"
+                        >
+                            <SafeImage src="https://cdn-icons-png.flaticon.com/512/15604/15604119.png" alt="Sair" className="h-5 w-5 object-contain shrink-0" />
+                            <span>Sair do Painel</span>
+                        </button>
+                    </div>
+                </aside>
             )}
 
-            <div className="w-full px-2 sm:px-3 md:px-4 pt-20 md:pt-24 pb-4">
+            <div className="w-full px-3 sm:px-4 pt-20 md:pt-24 pb-8">
                 <div className="flex flex-col md:flex-row gap-8">
                     <aside className={`
                         md:w-64 flex-shrink-0

@@ -2,22 +2,22 @@ import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { twMerge } from "tailwind-merge";
 
-const menuRootStyles = "flex flex-col gap-1.5";
+const menuRootStyles = "flex flex-col gap-1";
 
 const menuItemStyles = cva(
-  "w-full flex items-center gap-4 px-4 rounded-xl text-base transition-colors",
+  "w-full flex items-center gap-3.5 px-3.5 rounded-2xl text-sm sm:text-base transition-all active:scale-[0.98] min-h-[44px] border",
   {
     variants: {
       active: {
-        true: "bg-pink-50 text-pink-700 font-bold",
-        false: "text-gray-600 hover:bg-gray-50 hover:text-gray-900 font-medium",
+        true: "bg-pink-50/90 text-pink-700 font-bold border-pink-200/70 shadow-xs",
+        false: "text-slate-600 hover:bg-pink-50/40 hover:text-slate-900 font-semibold border-transparent",
       },
       tone: {
         default: "",
-        subtle: "px-4 py-2 text-sm",
+        subtle: "px-3.5 py-2 text-sm",
       },
       size: {
-        default: "py-3",
+        default: "py-2.5",
         compact: "py-2 gap-3",
       },
     },

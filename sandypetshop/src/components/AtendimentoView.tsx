@@ -158,46 +158,49 @@ export default function AtendimentoView({ onBack }: AtendimentoViewProps) {
     };
 
     return (
-        <div className="min-h-screen bg-[#faf9fb] text-slate-800 antialiased flex justify-center py-2 sm:py-6 px-0 sm:px-4">
+        <div className="text-slate-800 antialiased flex justify-center py-1 sm:py-4 px-0 sm:px-2">
             {/* Mobile / Compact App Frame */}
-            <div className="w-full max-w-[480px] md:max-w-3xl bg-[#faf9fb] flex flex-col relative shadow-xl sm:border sm:border-slate-200/70 sm:rounded-3xl pb-32 md:pb-0">
+            <div className="w-full max-w-[480px] md:max-w-3xl flex flex-col relative pb-28 md:pb-6">
                 
                 {/* Toast feedback */}
                 {toastMessage && (
-                    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700 text-xs font-semibold animate-fadeIn max-w-[90vw]">
+                    <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700 text-xs font-semibold animate-fadeIn max-w-[90vw]">
                         <CheckCircleIcon className="w-4 h-4 text-emerald-400 shrink-0" />
                         <span>{toastMessage}</span>
                     </div>
                 )}
 
-                {/* BEGIN: TopBar (Sticky) */}
-                <header className="sticky top-0 z-30 bg-[#faf9fb]/90 backdrop-blur-md border-b border-slate-200/70 px-4 pt-3.5 pb-2.5 sm:rounded-t-3xl">
-                    <div className="flex items-center justify-between">
+                {/* BEGIN: Unified TopBar (no double sticky header conflict with AdminDashboard) */}
+                <header className="bg-white rounded-3xl shadow-sm border border-pink-100/80 p-4 sm:p-5 mb-4 admin-bg-card-override admin-border-override">
+                    <div className="flex items-center justify-between gap-2.5">
                         <button 
                             type="button"
                             onClick={onBack}
-                            aria-label="Voltar ao Painel" 
-                            className="w-9 h-9 rounded-full flex items-center justify-center bg-white shadow-sm border border-slate-200/80 active:scale-95 hover:border-pink-300 hover:text-pink-600 transition-all text-slate-700"
+                            aria-label="Voltar ao Painel"
+                            title="Voltar"
+                            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] h-11 px-2.5 sm:px-3.5 rounded-2xl bg-white shadow-sm border border-pink-100 active:scale-[0.97] hover:border-pink-200 hover:text-pink-600 transition-all text-slate-700 font-semibold text-xs sm:text-sm shrink-0"
                         >
-                            <ChevronLeftIcon className="w-5 h-5" />
+                            <ChevronLeftIcon className="w-5 h-5 stroke-[2.25]" />
+                            <span className="hidden sm:inline">Voltar</span>
                         </button>
                         
-                        <div className="flex flex-col items-center">
-                            <h1 className="text-base font-bold text-slate-900 tracking-tight">Grade de Horários</h1>
+                        <div className="flex-1 min-w-0 text-center">
+                            <h1 className="text-2xl sm:text-3xl font-bold text-pink-600 leading-tight truncate" style={{ fontFamily: '"Lobster Two", cursive' }}>Grade de Horários</h1>
+                            <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Capacidade de atendimento por turno</p>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 shrink-0">
                             <button 
                                 type="button"
                                 onClick={handleSave}
                                 disabled={isSyncing}
                                 title="Salvar Alterações"
-                                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#e11d68] to-[#db2777] hover:from-[#c81057] text-white text-xs font-bold shadow-sm active:scale-95 transition-all disabled:opacity-50"
+                                className="hidden md:inline-flex items-center gap-1.5 min-h-[44px] h-11 px-4 rounded-2xl bg-gradient-to-r from-[#e11d68] to-[#db2777] hover:from-[#c81057] text-white text-xs font-bold shadow-sm active:scale-[0.97] transition-all disabled:opacity-50"
                             >
                                 {isSyncing ? (
-                                    <ArrowPathIcon className="w-3.5 h-3.5 animate-spin" />
+                                    <ArrowPathIcon className="w-4 h-4 animate-spin" />
                                 ) : (
-                                    <CheckIcon className="w-3.5 h-3.5 stroke-[2.5]" />
+                                    <CheckIcon className="w-4 h-4 stroke-[2.5]" />
                                 )}
                                 <span>Salvar</span>
                             </button>
@@ -207,9 +210,9 @@ export default function AtendimentoView({ onBack }: AtendimentoViewProps) {
                                 onClick={handleReset}
                                 title="Restaurar Padrão de Fábrica"
                                 aria-label="Restaurar Padrão" 
-                                className="w-9 h-9 rounded-full flex items-center justify-center bg-white shadow-sm border border-slate-200/80 active:scale-95 hover:border-pink-300 hover:text-pink-600 transition-all text-slate-600"
+                                className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl flex items-center justify-center bg-white shadow-sm border border-slate-200/80 active:scale-[0.97] hover:border-pink-200 hover:text-pink-600 transition-all text-slate-600"
                             >
-                                <ArrowPathIcon className="w-4 h-4" />
+                                <ArrowPathIcon className="w-5 h-5" />
                             </button>
                         </div>
                     </div>
@@ -217,7 +220,7 @@ export default function AtendimentoView({ onBack }: AtendimentoViewProps) {
                 {/* END: TopBar */}
 
                 {/* BEGIN: MainContent */}
-                <main className="flex-1 px-4 pt-3.5 space-y-4">
+                <main className="flex-1 px-0.5 space-y-4">
                     
                     {/* BEGIN: ServiceTypeSegment */}
                     <section>

@@ -817,7 +817,7 @@ const StatisticsDashboardModal: React.FC<StatisticsDashboardModalProps> = ({ onB
         >
             {/* Header Elegante */}
             <div 
-                className="relative p-6 sm:p-10 bg-gradient-to-r from-pink-50 to-rose-50 border-b border-pink-100 rounded-t-[2rem] overflow-hidden shrink-0 cursor-grab active:cursor-grabbing select-none"
+                className="relative p-5 pt-7 sm:p-10 bg-gradient-to-r from-pink-50 to-rose-50 border-b border-pink-100 rounded-t-[2rem] overflow-hidden shrink-0 cursor-grab active:cursor-grabbing select-none"
                 onTouchStart={handleDragStart}
                 onTouchMove={handleDragMove}
                 onTouchEnd={handleDragEnd}
@@ -834,19 +834,20 @@ const StatisticsDashboardModal: React.FC<StatisticsDashboardModalProps> = ({ onB
                     onMouseDown={(e) => e.stopPropagation()}
                     onTouchStart={(e) => e.stopPropagation()}
                     type="button"
-                    className="absolute top-4 right-4 z-50 w-10 h-10 flex items-center justify-center rounded-full bg-white/50 hover:bg-white text-pink-900 shadow-sm border border-pink-100/50 backdrop-blur-sm transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-pink-500 cursor-pointer"
+                    aria-label="Fechar Dashboard"
+                    className="admin-bg-card-override admin-border-override admin-text-primary-override absolute top-4 right-4 z-50 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-2xl bg-white/85 hover:bg-white text-pink-900 shadow-sm border border-pink-200/70 backdrop-blur-sm transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-pink-500 cursor-pointer"
                     title="Fechar"
                 >
                     <XMarkIcon className="w-5 h-5 font-bold" />
                 </button>
                 
-                <div className="relative z-10 flex items-center justify-between">
-                    <div>
-                        <h2 className="text-3xl sm:text-4xl font-extrabold text-pink-950 tracking-tight mb-2 flex items-center gap-3">
-                            <ChartBarIcon className="w-8 h-8 sm:w-10 sm:h-10 text-pink-600" />
+                <div className="relative z-10 flex items-center justify-between pr-12">
+                    <div className="min-w-0">
+                        <h2 className="text-2xl sm:text-4xl font-extrabold text-pink-950 tracking-tight mb-1.5 sm:mb-2 flex items-center gap-2.5 sm:gap-3">
+                            <ChartBarIcon className="w-7 h-7 sm:w-10 sm:h-10 text-pink-600 shrink-0" />
                             Dashboard
                         </h2>
-                        <p className="text-pink-800/80 font-medium text-sm sm:text-base">Visão completa do desempenho do Pet Shop</p>
+                        <p className="text-pink-800/80 font-medium text-xs sm:text-base">Visão completa do desempenho do Pet Shop</p>
                     </div>
                 </div>
             </div>

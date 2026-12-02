@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { toBlob } from 'html-to-image';
 import { supabase } from '../../supabaseClient';
+import { AdminPageHeader } from './AdminUiKit';
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
 interface Feedback {
@@ -153,10 +154,11 @@ function timeAgo(dateStr: string): string {
 
 interface FeedbacksViewProps {
     adminTheme?: 'light' | 'dark';
+    onBack?: () => void;
 }
 
 // ─── Componente Principal ─────────────────────────────────────────────────────
-const FeedbacksView: React.FC<FeedbacksViewProps> = ({ adminTheme }) => {
+const FeedbacksView: React.FC<FeedbacksViewProps> = ({ adminTheme, onBack }) => {
     const isDark = adminTheme === 'dark';
     const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
     const [loading, setLoading] = useState(true);
@@ -314,49 +316,38 @@ const FeedbacksView: React.FC<FeedbacksViewProps> = ({ adminTheme }) => {
             `}</style>
 
             {/* ── Header ──────────────────────────────────────────────────────── */}
-            <div className="flex items-center justify-between gap-3 mb-8">
-                 <button
-                    onClick={fetchFeedbacks}
-                    disabled={loading}
-                    className="filter-btn flex items-center justify-center w-10 h-10 rounded-xl transition-all shrink-0"
-                    style={{
-                        background: isDark ? 'var(--admin-bg-hover)' : 'rgba(252, 231, 243, 0.4)',
-                        border: isDark ? '1px solid var(--admin-border-color)' : '1px solid rgba(252, 231, 243, 0.5)',
-                        color: isDark ? 'var(--admin-text-primary)' : '#db2777',
-                        cursor: loading ? 'not-allowed' : 'pointer',
-                        opacity: loading ? 0.6 : 0.7,
-                    }}
-                    title="Atualizar"
-                >
-                    <svg
-                        className={loading ? 'animate-spin' : ''}
-                        width="20" height="20"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
+            <AdminPageHeader
+                title="Avaliações"
+                subtitle="O que os tutores estão dizendo sobre seus pets"
+                onBack={onBack}
+                rightSlot={
+                    <button
+                        type="button"
+                        onClick={fetchFeedbacks}
+                        disabled={loading}
+                        className="filter-btn flex items-center justify-center min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl transition-all shrink-0 active:scale-95"
+                        style={{
+                            background: isDark ? 'var(--admin-bg-hover)' : 'rgba(252, 231, 243, 0.6)',
+                            border: isDark ? '1px solid var(--admin-border-color)' : '1px solid rgba(251, 207, 232, 0.8)',
+                            color: isDark ? 'var(--admin-text-primary)' : '#db2777',
+                            cursor: loading ? 'not-allowed' : 'pointer',
+                            opacity: loading ? 0.6 : 1,
+                        }}
+                        title="Atualizar"
+                        aria-label="Atualizar avaliações"
                     >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                </button>
-
-                <div className="flex-1 text-center">
-                    <h1 className="text-pink-600" style={{
-                        fontFamily: '"Lobster Two", cursive',
-                        fontSize: '2.25rem',
-                        fontWeight: 700,
-                        lineHeight: 1.1,
-                        marginBottom: '0.2rem',
-                    }}>
-                        Avaliações
-                    </h1>
-                    <p className="text-[11px] sm:text-sm text-gray-600 font-medium">
-                        O que os tutores estão dizendo sobre seus pets
-                    </p>
-                </div>
-
-                {/* Espaço reservado para manter o título centralizado */}
-                <div className="w-10 h-10 shrink-0" aria-hidden="true" />
-            </div>
+                        <svg
+                            className={loading ? 'animate-spin' : ''}
+                            width="20" height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                    </button>
+                }
+            />
 
             {/* ── Stats Cards ─────────────────────────────────────────────────── */}
             {!loading && feedbacks.length > 0 && (
@@ -472,14 +463,14 @@ const FeedbacksView: React.FC<FeedbacksViewProps> = ({ adminTheme }) => {
                         <button
                             key={s}
                             onClick={() => setFilterStars(s)}
-                            className="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold"
+                            className="filter-btn min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold"
                             style={{
                                 background: filterStars === s 
-                                    ? (isDark ? 'var(--admin-bg-hover)' : 'linear-gradient(135deg, #ec4899, #f97316)') 
+                                    ? (isDark ? 'var(--admin-bg-hover)' : 'linear-gradient(135deg, #db2777, #e11d48)') 
                                     : (isDark ? 'var(--admin-bg-secondary)' : '#fdf2f8'),
                                 color: filterStars === s 
                                     ? (isDark ? 'var(--admin-text-primary)' : 'white') 
-                                    : '#9ca3af',
+                                    : '#64748b',
                                 border: filterStars === s 
                                     ? (isDark ? '1px solid var(--admin-border-color)' : '1.5px solid transparent') 
                                     : (isDark ? '1px solid var(--admin-border-color)' : '1.5px solid #fce7f3'),
