@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/api/opencode/:path*", "destination": "https://opencode.ai/:path*" },
     { "source": "/diario/:path*", "destination": "/index.html" },
     { "source": "/admin/:path*", "destination": "/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }

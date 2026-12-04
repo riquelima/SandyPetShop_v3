@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from '../../supabaseClient';
 import { ChatBubbleLeftRightIcon, XMarkIcon, PaperAirplaneIcon, SparklesIcon } from '@heroicons/react/24/outline';
-import { callOpenRouterChatCompletions } from '../services/openrouterService';
+import { callOpenCodeChatCompletions } from '../services/opencodeService';
 
 interface Message {
   role: 'user' | 'model';
@@ -173,7 +173,7 @@ Para listagens detalhadas (nomes, horários, serviços específicos), você DEVE
             ];
 
             const executeAi = async (currentMsgs: any[]) => {
-                return await callOpenRouterChatCompletions({
+                return await callOpenCodeChatCompletions({
                     messages: currentMsgs,
                     tools: tools,
                     tool_choice: "auto",

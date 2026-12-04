@@ -1,10 +1,13 @@
 /**
  * Gemini Service Compatibility Adapter
- * Re-routes all AI calls to OpenRouter using free models with automatic rotation.
+ * Re-routes all AI calls to OpenCode Go (with automatic free/low-cost model rotation)
+ * and fallback to OpenRouter free models.
  */
 import {
-    generateOpenRouterText,
-    callOpenRouterChatCompletions,
+    generateOpenCodeText,
+    callOpenCodeChatCompletions
+} from './opencodeService';
+import {
     GenerateTextOptions,
     AiTextResult
 } from './openrouterService';
@@ -16,7 +19,7 @@ export interface GenerateGeminiOptions extends GenerateTextOptions {
 export interface GeminiResult extends AiTextResult {}
 
 export async function generateGeminiContent(options: GenerateGeminiOptions): Promise<GeminiResult> {
-    return await generateOpenRouterText(options);
+    return await generateOpenCodeText(options);
 }
 
 export async function callGeminiChatCompletions(args: {
@@ -28,5 +31,5 @@ export async function callGeminiChatCompletions(args: {
     max_tokens?: number;
     response_format?: { type: string };
 }): Promise<any> {
-    return await callOpenRouterChatCompletions(args);
+    return await callOpenCodeChatCompletions(args);
 }

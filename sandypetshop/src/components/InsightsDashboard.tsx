@@ -4,7 +4,7 @@ import { SparklesIcon, ChartBarIcon, CalendarDaysIcon, UserGroupIcon, StarIcon, 
 import { PaperAirplaneIcon } from '@heroicons/react/24/solid';
 import { AdminAppointment, PetMovelAppointment } from '../../types';
 import AiChatModal from './AiChatModal';
-import { callOpenRouterChatCompletions } from '../services/openrouterService';
+import { callOpenCodeChatCompletions } from '../services/opencodeService';
 import { AdminPageHeader } from './AdminUiKit';
 
 interface InsightData {
@@ -410,7 +410,7 @@ const InsightsDashboard: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
 
                 const batchPrompt = `Você é a IA estratégica do Sandy's PetShop. IMPORTANTE: o petshop funciona APENAS de Segunda a Sexta-feira. NÃO mencione sábado, domingo ou finais de semana em nenhuma sugestão. Retorne APENAS um JSON estrito com as propriedades: "social_media_posts" (array com 3 strings de posts de instagram divertidos para dias úteis), "idle_day_alert" (1 string sugerindo o que fazer para atrair clientes num dia útil), "upsell_recommendation" (1 string sugerindo upsell para a loja). Dados: Pets semana: ${thisWeekApptsCount}. Raça Pop: ${topBreeds[0]?.name || 'N/A'}. Dia mais fraco (seg-sex): ${slowestDayName}.`;
 
-                const aiData = await callOpenRouterChatCompletions({
+                const aiData = await callOpenCodeChatCompletions({
                     messages: [
                         { role: "system", content: "You strictly output JSON block. No markdown." },
                         { role: "user", content: batchPrompt }
@@ -425,7 +425,7 @@ const InsightsDashboard: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                     aiAdvancedContent = JSON.parse(jsonContent);
                 }
             } catch (e) {
-                console.error('OpenRouter JSON Batch call failed:', e);
+                console.error('OpenCode Go JSON Batch call failed:', e);
             }
 
             const parsedData = { topAvulsoLojas, topAvulsoPetMovel, topPets, bottomPets, missingPets, missingPetsRaw, weeklyAppts, monthlyAppts, monthlyEarnings, agendaOccupation, monthlyConversions, topBreeds, lojaAvgTicket, petMovelAvgTicket, averageReturnDays, aiAdvancedContent };
@@ -505,7 +505,7 @@ const InsightsDashboard: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
             if (!cachedComment) {
                 const earningsPrompt = `Você é um consultor inteligente do Sandy's PetShop. Forneça uma análise financeira curtíssima (máximo absoluto de 140 caracteres) sobre a evolução dos ganhos listados abaixo. Seja animador e dê uma dica rápida de negócio. Não use asteriscos.\nReceita: ${JSON.stringify(d.monthlyEarnings)}`;
 
-                callOpenRouterChatCompletions({
+                callOpenCodeChatCompletions({
                     messages: [{ role: 'user', content: earningsPrompt }],
                     temperature: 0.7,
                     max_tokens: 60
@@ -520,7 +520,7 @@ const InsightsDashboard: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                         setAiComment("Ótimo movimento! Foque em converter clientes avulsos em mensalistas para crescer mais.");
                     }
                 }).catch(err => {
-                    console.error("Erro na API OpenRouter Earnings:", err);
+                    console.error("Erro na API OpenCode Go Earnings:", err);
                     setAiComment("O movimento está ótimo nas últimas semanas! Mantenha o excelente trabalho.");
                 });
             }
@@ -530,7 +530,7 @@ const InsightsDashboard: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                 if (d.missingPets.length > 0) {
                     const tipsPrompt = `Você é o especialista em marketing do Sandy's PetShop. Escreva um conselho curto (máximo 140 caracteres) voltado para a administradora do pet shop, sugerindo uma ação prática para ela reconquistar esses clientes sumidos (ex: oferecer cupom, mandar mensagem, etc). Não escreva uma mensagem para o cliente, escreva uma sugestão para a administradora. Não use asteriscos.\nPets: ${d.missingPets.map(p => p.name).join(', ')}`;
 
-                    callOpenRouterChatCompletions({
+                    callOpenCodeChatCompletions({
                         messages: [{ role: 'user', content: tipsPrompt }],
                         temperature: 0.8,
                         max_tokens: 60
@@ -545,7 +545,7 @@ const InsightsDashboard: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
                             setAiTips("Envie um cupom 'Saudades' com 15% OFF pelo WhatsApp para eles!");
                         }
                     }).catch(err => {
-                        console.error("Erro na API OpenRouter Tips:", err);
+                        console.error("Erro na API OpenCode Go Tips:", err);
                         setAiTips("Crie uma campanha de 'Welcome Back' oferecendo um extra gratuito!");
                     });
                 } else {

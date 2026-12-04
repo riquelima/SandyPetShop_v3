@@ -69,15 +69,16 @@ export function stripThinkingProcess(raw: string): string {
 
 /**
  * Pool de modelos gratuitos disponíveis na OpenRouter.
- * Apenas modelos instrucionais estáveis (sem modelos :reasoning que vazam pensamentos).
+ * Apenas modelos instrucionais estáveis e ativos (sem modelos pequenos instáveis nem :reasoning que vazam pensamentos).
  */
 export const FREE_MODELS_POOL: string[] = [
     'openrouter/free',
-    'inclusionai/ling-3.2-flash:free',
     'google/gemma-4-31b-it:free',
+    'google/gemma-4-26b-a4b-it:free',
     'nvidia/nemotron-3.5-lightning:free',
+    'nvidia/nemotron-3.5-super-vl:free',
+    'nvidia/nemotron-3-ultra-550b-a55b:free',
     'particle-ai/particle-1:free',
-    'liquid/lfm-3-1.7b:free',
     'baidu/ernie-5.5-flash-preview:free'
 ];
 
@@ -186,9 +187,9 @@ export async function generateOpenRouterText(options: GenerateTextOptions): Prom
             }
 
             // NUNCA retornar reasoning! Se a resposta for vazia ou foi apenas thinking descartado, rotaciona e tenta o próximo modelo.
-            console.warn(`[OpenRouter] Modelo ${modelUsed} retornou apenas thinking process ou texto vazio. Tentando próximo modelo...`);
+            console.warn(`[OpenRouter] Modelo ${modelUsed} retornou apenas thinking process ou texto vazio. Avançando rotação...`);
             advanceRotation();
-            lastError = new Error(`O modelo gratuito ${modelUsed} gerou apenas processo mental. Tentando outro modelo...`);
+            lastError = new Error(`Os modelos gratuitos da OpenRouter não retornaram um texto válido (último modelo: ${modelUsed}).`);
         } catch (err: any) {
             lastError = err;
             advanceRotation();

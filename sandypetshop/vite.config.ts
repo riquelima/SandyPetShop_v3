@@ -7,7 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
   return {
-    envPrefix: ['VITE_', 'OPENROUTER_'],
+    envPrefix: ['VITE_'],
     server: {
       port: 5175,
       strictPort: true,
@@ -20,6 +20,12 @@ export default defineConfig(() => {
           changeOrigin: true,
           secure: true,
           rewrite: (path) => path.replace(/^\/api\/n8n/, ''),
+        },
+        '/api/opencode': {
+          target: 'https://opencode.ai',
+          changeOrigin: true,
+          secure: true,
+          rewrite: (path) => path.replace(/^\/api\/opencode/, ''),
         },
       },
     },

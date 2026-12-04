@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../supabaseClient';
 import { DaycareRegistration } from '../../types';
-import { generateOpenRouterText } from '../services/openrouterService';
+import { generateOpenCodeText } from '../services/opencodeService';
 
 interface Props {
     enrollment: DaycareRegistration;
@@ -330,7 +330,7 @@ IMPORTANTE: Responda DIRETAMENTE como a Tia Sandy falando com os tutores com emo
 
             const systemInstruction = 'Você é a Tia Sandy, uma cuidadora super amorosa de pets em uma creche. Você escreve resumos fofos e divertidos sobre o dia do cãozinho para enviar aos tutores. Sempre use emojis e demonstre muito carinho e afeto. Responda exclusivamente com o recadinho final em português, sem qualquer raciocínio prévio ou texto em inglês.';
 
-            const result = await generateOpenRouterText({
+            const result = await generateOpenCodeText({
                 prompt,
                 systemInstruction,
                 temperature: 0.7,
@@ -343,7 +343,7 @@ IMPORTANTE: Responda DIRETAMENTE como a Tia Sandy falando com os tutores com emo
                 alert('Erro ao gerar recadinho com IA: resposta sem dados gerados.');
             }
         } catch (err: any) {
-            console.error('Erro na geração com OpenRouter:', err);
+            console.error('Erro na geração com OpenCode Go / IA:', err);
             alert(err.message || 'Erro de conexão com a API da IA.');
         } finally {
             setIsGenerating(false);
